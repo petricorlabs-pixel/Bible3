@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Scripture Shorts Studio cl3 — EN Protestant &amp; EN Catholic (9:16 Animator)</title>
+  <title>Scripture Shorts Studio cl4 — EN Protestant &amp; EN Catholic (9:16 Animator)</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -922,12 +922,19 @@
           ctx.font = fontString(p.bodyFont, effectiveSize, '600');
           const spaceW = ctx.measureText(' ').width;
 
-          for (const word of words) {
+          for (const [wIdx, word] of words.entries()) {
             ctx.font = fontString(p.bodyFont, effectiveSize, word.accent ? '700' : '600');
             const wWidth = ctx.measureText(word.text).width;
             const addSpace = !word.glue && curSegments.length > 0 && !curSegments[curSegments.length - 1].isNum ? spaceW : 0;
 
-            if (curX + addSpace + wWidth > maxW && curSegments.length > 0) {
+            let clusterW = wWidth;
+            for (let j = wIdx + 1; words[j]?.glue; j++) {
+              ctx.font = fontString(p.bodyFont, effectiveSize, words[j].accent ? '700' : '600');
+              clusterW += ctx.measureText(words[j].text).width;
+            }
+            ctx.font = fontString(p.bodyFont, effectiveSize, word.accent ? '700' : '600');
+
+            if (!word.glue && curX + addSpace + clusterW > maxW && curSegments.length > 0) {
               lines.push(curSegments);
               curSegments = [{ text: word.text, xOffset: 0, w: wWidth, accent: word.accent, size: effectiveSize }];
               curX = wWidth;
@@ -1097,6 +1104,14 @@
       /* =========================================================================
        * 8. CANVAS PRIMITIVES, FOUNTAIN PEN & YT SAFE-ZONE OVERLAY
        * ========================================================================= */
+      function fitSize(text, family, size, maxW) {
+        ctx.save();
+        ctx.font = fontString(family, size, '700');
+        while (size > 15 && ctx.measureText(text).width > maxW) ctx.font = fontString(family, --size, '700');
+        ctx.restore();
+        return size;
+      }
+
       function drawHeaderBadges(slide, pal, accentHex) {
         const p = prof();
         const leftX = SAFE.textLeft;
@@ -1133,7 +1148,7 @@
         ctx.stroke();
 
         const slideSuffix = slide.totalSlides > 1 ? `  (${slide.index + 1}/${slide.totalSlides})` : '';
-        ctx.font = fontString(p.headerFont, 24, '700');
+        ctx.font = fontString(p.headerFont, fitSize(slide.refLabel.toUpperCase() + slideSuffix, p.headerFont, 24, refW - 24), '700');
         ctx.fillStyle = pal.ink;
         ctx.fillText(slide.refLabel.toUpperCase() + slideSuffix, rx + refW / 2, y + h / 2 + 1);
         ctx.restore();
@@ -1150,8 +1165,9 @@
         if (p < 1) {
           ctx.beginPath();
           const left = x - 12;
-          const top = y - 64;
-          const bottom = y + 28;
+          const fontPx = parseFloat(ctx.font.match(/([\d.]+)px/)[1]);
+          const top = y - Math.max(64, fontPx * 1.3);
+          const bottom = y + Math.max(28, fontPx * 0.6);
           ctx.moveTo(left, top);
           ctx.lineTo(x + revealW + 8, top);
           ctx.lineTo(x + revealW - 4, bottom);
@@ -1394,7 +1410,7 @@
           let tip = null;
 
           if (item.type === 'hookTitle') {
-            const fnt = fontString(p.headerFont, item.size, '700');
+            const fnt = fontString(p.headerFont, fitSize(item.text, p.headerFont, item.size, SAFE.right - item.x - 8), '700');
             tip = drawRevealedText(item.text, item.x, item.y, fnt, accentHex, prog, pal.isDark ? accentHex : null);
           } else if (item.type === 'divider') {
             tip = drawOrnamentalDivider(item, prog, accentHex);
@@ -1404,8 +1420,7 @@
             const fnt = item.isNum
               ? fontString(p.headerFont, item.size, '700')
               : fontString(p.bodyFont, item.size, item.accent ? '700' : '600');
-            const glow = pal.isDark && (item.accent || p.fullAccent) ? 'rgba(0,0,0,0)' : null;
-            tip = drawRevealedText(item.text, item.x, item.y, fnt, col, prog, glow);
+            tip = drawRevealedText(item.text, item.x, item.y, fnt, col, prog);
           } else if (item.type === 'cta') {
             ctx.save();
             ctx.globalAlpha = easeOutCubic(prog);
@@ -1529,10 +1544,14 @@
       }
 
       function fetchKey(p) {
-        return [p.bookIdx, p.chapter, p.startVerse, p.verseCount].join('|');
+        return [p.translation, p.bookIdx, p.chapter, p.startVerse, p.verseCount].join('|');
       }
 
+      const chapterCache = new Map();
+
       async function fetchChapter(p, bookObj, ch) {
+        const key = `${p.translation}|${bookObj.name}|${ch}`;
+        if (chapterCache.has(key)) return chapterCache.get(key);
         const url = `https://bible-api.com/${encodeURIComponent(`${bookObj.name} ${ch}`)}?translation=${encodeURIComponent(p.translation)}&single_chapter_book_matching=indifferent`;
         const res = await fetch(url);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -1541,12 +1560,14 @@
         if (!Array.isArray(list) || !list.length) {
           throw new Error(bookObj.deut ? 'This translation may not include this book' : 'No verses found');
         }
-        return list
+        const verses = list
           .filter((v) => v.chapter === ch)
           .map((v) => ({
             verse: Number(v.verse),
             text: String(v.text || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim(),
           }));
+        chapterCache.set(key, verses);
+        return verses;
       }
 
       // Nothing is saved unless the fetch succeeds
@@ -2084,6 +2105,7 @@
           activeRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
 
           activeRecorder.onstop = () => {
+            stream.getAudioTracks().forEach((t) => t.stop());
             state.isExporting = false;
             els.cancelExportBtn.classList.add('hidden');
             els.exportProgressWrap.classList.add('hidden');
@@ -2151,13 +2173,13 @@
         const dt = Math.min(0.05, (ts - state.lastFrameTs) / 1000);
         state.lastFrameTs = ts;
 
-        if (state.isPlaying) {
+        if (state.isPlaying && !(state.isExporting && activeRecorder?.state === 'paused')) {
           state.currentTime += dt * (state.isExporting ? 1 : state.speed);
           if (state.currentTime >= state.totalDuration) {
             state.currentTime = state.totalDuration;
             state.isPlaying = false;
             syncPlayButton();
-            if (state.isExporting && activeRecorder && activeRecorder.state === 'recording') {
+            if (state.isExporting && activeRecorder && activeRecorder.state !== 'inactive') {
               activeRecorder.stop();
             }
           }
@@ -2181,6 +2203,7 @@
         if (!state.isExporting || !activeRecorder) return;
         if (document.hidden && activeRecorder.state === 'recording') {
           activeRecorder.pause();
+          penAudio.update(false, 0);
         } else if (!document.hidden && activeRecorder.state === 'paused') {
           state.lastFrameTs = 0;
           activeRecorder.resume();
