@@ -1,0 +1,2223 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scripture Shorts Studio — EN Protestant &amp; EN Catholic (9:16 Animator)</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: UI + Classical Serifs + Calligraphy + Modern Mono (Full Spanish Support) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Dancing+Script:wght@600;700&family=EB+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Marck+Script&family=Playfair+Display:wght@600;700&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #090d16; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+
+    input[type='range'].studio-scrubber {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type='range'].studio-scrubber::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 9999px;
+      background: rgba(148, 163, 184, 0.24);
+    }
+    input[type='range'].studio-scrubber::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      margin-top: -5px;
+      border-radius: 9999px;
+      background: #f59e0b;
+      border: 2px solid #f8fafc;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.6);
+      transition: transform 0.12s ease;
+    }
+    input[type='range'].studio-scrubber::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    #stageCanvas {
+      display: block;
+      max-height: 100%;
+      max-width: 100%;
+      width: auto;
+      height: 100%;
+      aspect-ratio: 9 / 16;
+      box-shadow: 0 28px 70px -16px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.12);
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col selection:bg-amber-500/30 overflow-x-hidden">
+
+  <!-- Hidden Font Preloader -->
+  <div aria-hidden="true" class="fixed opacity-0 pointer-events-none -z-50">
+    <span style="font-family: 'Cinzel', serif; font-weight: 700;">GÉNESIS 1:1–5 ÁÉÍÓÚÑ</span>
+    <span style="font-family: 'Lora', serif; font-weight: 600;">Genesis áéíóúñ¿¡</span>
+    <span style="font-family: 'Cormorant Garamond', serif; font-weight: 700;">Scripture áéíóúñ¿¡</span>
+    <span style="font-family: 'EB Garamond', serif; font-weight: 600;">Scripture áéíóúñ¿¡</span>
+    <span style="font-family: 'Playfair Display', serif; font-weight: 700;">Scripture áéíóúñ¿¡</span>
+    <span style="font-family: 'Marck Script', cursive;">Caligrafía áéíóúñ¿¡</span>
+    <span style="font-family: 'Dancing Script', cursive; font-weight: 700;">Caligrafía áéíóúñ¿¡</span>
+    <span style="font-family: 'Caveat', cursive; font-weight: 700;">Handwritten áéíóúñ¿¡</span>
+    <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700;">Status text :)</span>
+    <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700;">Modern text</span>
+  </div>
+
+  <!-- Top Header -->
+  <header class="w-full border-b border-slate-800/80 bg-slate-900/90 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-[1520px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 flex items-center justify-center shadow-lg shadow-amber-500/25 shrink-0">
+          <svg class="w-5 h-5 text-slate-950" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-white leading-tight">
+            Scripture Shorts Studio
+          </h1>
+          <p class="text-[11px] text-slate-400 leading-tight">
+            1080×1920 Vertical Animator • EN Protestant (66 Books) &amp; EN Catholic (73 Books) • YT Safe Margins
+          </p>
+        </div>
+      </div>
+
+      <!-- 1-Click Channel Switcher + Export -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <div class="flex items-center bg-slate-950 p-1 rounded-xl border border-slate-800" role="group" aria-label="Channel Switcher">
+          <button data-channel="en_prot" class="channel-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">
+            EN Protestant (66)
+          </button>
+          <button data-channel="es_cath" class="channel-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">
+            EN Catholic (73)
+          </button>
+        </div>
+
+        <button id="exportBtnTop" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 shadow-lg shadow-amber-500/25 transition-all">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span>Export Video</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating Toast Banner -->
+  <div id="toastBanner" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900/95 border border-amber-500/40 text-xs sm:text-sm text-slate-100 shadow-2xl backdrop-blur-md flex items-center gap-2.5">
+    <span id="toastDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+    <span id="toastText">Ready</span>
+    <button id="cancelExportBtn" class="hidden ml-2 px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-xs font-semibold text-white transition-colors">Cancel</button>
+  </div>
+
+  <!-- Main Studio Layout -->
+  <div class="flex-1 max-w-[1520px] w-full mx-auto flex flex-col lg:flex-row gap-4 p-3 sm:p-5">
+
+    <!-- LEFT/CENTER: 9:16 Stage -->
+    <section class="flex-1 flex flex-col items-center justify-center bg-slate-900/50 border border-slate-800/80 rounded-2xl p-3 sm:p-5 relative min-h-[540px] lg:sticky lg:top-20 lg:h-[calc(100vh-105px)]">
+      <div class="w-full flex items-center justify-between gap-2 mb-3 px-1">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
+          <span id="activeSlideDesc" class="text-xs sm:text-sm font-medium text-slate-300 truncate">EP. 001 • Genesis 1:1–5</span>
+        </div>
+        <span class="text-[11px] font-mono text-slate-400 bg-slate-800/80 px-2.5 py-1 rounded-lg border border-slate-700/60 shrink-0">
+          9:16 • 1080×1920
+        </span>
+      </div>
+
+      <div class="flex-1 w-full flex items-center justify-center relative min-h-0">
+        <canvas id="stageCanvas" width="1080" height="1920" class="rounded-2xl"></canvas>
+
+        <div id="loadingOverlay" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/85 rounded-2xl backdrop-blur-sm z-20 transition-opacity duration-300">
+          <div class="w-9 h-9 border-4 border-amber-500/30 border-t-amber-400 rounded-full animate-spin mb-3"></div>
+          <p class="text-sm font-medium text-slate-300">Loading typography &amp; calligraphy fonts...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT SIDEBAR: Sequential Verse Engine & Visual Controls -->
+    <aside class="w-full lg:w-[440px] xl:w-[470px] shrink-0 flex flex-col gap-3.5">
+
+      <!-- Card 1: Sequential Tracker & Public API Fetcher -->
+      <div class="bg-slate-900/80 border border-slate-800/80 rounded-2xl p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Sequential Passage &amp; API</h2>
+          <span id="canonBadge" class="text-[11px] font-semibold text-amber-400">EN • 66 Books</span>
+        </div>
+
+        <!-- Book + Episode -->
+        <div class="grid grid-cols-12 gap-2">
+          <div class="col-span-8">
+            <label class="block text-[10px] uppercase tracking-wide text-slate-400 mb-1">Book</label>
+            <select id="bookSelect" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-2.5 py-2 text-xs text-slate-100 focus:outline-none focus:border-amber-400"></select>
+          </div>
+          <div class="col-span-4">
+            <label class="block text-[10px] uppercase tracking-wide text-slate-400 mb-1">Episode #</label>
+            <input id="epInput" type="number" min="1" value="1" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-2.5 py-2 text-xs font-mono text-amber-300 focus:outline-none focus:border-amber-400" />
+          </div>
+        </div>
+
+        <!-- Chapter, Start Verse, Count, Translation -->
+        <div class="grid grid-cols-12 gap-2">
+          <div class="col-span-3">
+            <label class="block text-[10px] uppercase tracking-wide text-slate-400 mb-1">Chapter</label>
+            <input id="chapInput" type="number" min="1" value="1" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-2 py-1.5 text-xs font-mono text-slate-100 focus:outline-none focus:border-amber-400" />
+          </div>
+          <div class="col-span-3">
+            <label class="block text-[10px] uppercase tracking-wide text-slate-400 mb-1">Start V.</label>
+            <input id="startVInput" type="number" min="1" value="1" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-2 py-1.5 text-xs font-mono text-slate-100 focus:outline-none focus:border-amber-400" />
+          </div>
+          <div class="col-span-2">
+            <label class="block text-[10px] uppercase tracking-wide text-slate-400 mb-1">Count</label>
+            <select id="countSelect" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-1.5 py-1.5 text-xs font-mono text-slate-100 focus:outline-none focus:border-amber-400">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5" selected>5</option>
+            </select>
+          </div>
+          <div class="col-span-4">
+            <label class="block text-[10px] uppercase tracking-wide text-slate-400 mb-1">API Source</label>
+            <select id="transSelect" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-2 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-amber-400"></select>
+          </div>
+        </div>
+
+        <!-- Fetch & Queue Buttons -->
+        <div class="grid grid-cols-2 gap-2">
+          <button id="fetchApiBtn" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 active:scale-95 text-slate-950 font-semibold text-xs shadow-md shadow-sky-500/20 transition-all">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>Fetch from API</span>
+          </button>
+
+          <button id="nextQueueBtn" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-semibold text-xs transition-all">
+            <span>Done &amp; Queue Next →</span>
+          </button>
+        </div>
+
+        <!-- Passage Hook Title & Next CTA -->
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[10px] uppercase tracking-wide text-slate-400 mb-1">Hook Title (Optional)</label>
+            <input id="hookInput" type="text" placeholder="e.g. Day 1 of Creation" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-2.5 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-amber-400" />
+          </div>
+          <div>
+            <label class="block text-[10px] uppercase tracking-wide text-slate-400 mb-1">End CTA Line</label>
+            <input id="ctaInput" type="text" placeholder="Next: Genesis 1:6–10 →" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-2.5 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-amber-400" />
+          </div>
+        </div>
+
+        <!-- Editable Verses Box -->
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-[10px] uppercase tracking-wide text-slate-400">
+              Verses (1 per line • Wrap <span class="text-amber-400 font-mono">*words*</span> for accent)
+            </label>
+            <label class="cursor-pointer text-[11px] text-sky-400 hover:text-sky-300 font-medium">
+              Import .txt
+              <input id="importTxtInput" type="file" accept=".txt,.md" class="hidden" />
+            </label>
+          </div>
+          <textarea id="versesTextarea" rows="5" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl p-2.5 text-xs leading-relaxed text-slate-100 focus:outline-none focus:border-amber-400 resize-y font-sans"></textarea>
+        </div>
+      </div>
+
+      <!-- Card 2: Playback, Timeline, Slide Jump & Speed -->
+      <div class="bg-slate-900/80 border border-slate-800/80 rounded-2xl p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Playback &amp; Timeline</h2>
+          <span class="text-xs font-mono text-slate-300">
+            <span id="currentTimeLabel" class="text-amber-400">00:00</span>
+            <span class="text-slate-600"> / </span>
+            <span id="totalTimeLabel">00:00</span>
+          </span>
+        </div>
+
+        <input id="timelineScrubber" type="range" min="0" max="100" step="0.05" value="0" class="studio-scrubber w-full" aria-label="Animation Timeline" />
+
+        <div class="flex items-center gap-2">
+          <button id="playPauseBtn" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 font-semibold text-sm shadow-lg shadow-amber-500/20 transition-all">
+            <svg id="playIcon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+            <svg id="pauseIcon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" /></svg>
+            <span id="playPauseLabel">Pause</span>
+          </button>
+
+          <button id="restartBtn" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 border border-slate-700/70 text-sm font-medium transition-all">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>Restart</span>
+          </button>
+        </div>
+
+        <!-- Slide / Verse Jump Pills -->
+        <div>
+          <div class="text-[11px] font-medium text-slate-400 mb-1.5">Jump to Verse / Slide</div>
+          <div id="stepPills" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Speed Selector -->
+        <div>
+          <div class="text-[11px] font-medium text-slate-400 mb-1.5">Playback Speed</div>
+          <div class="grid grid-cols-7 gap-1 bg-slate-950/60 p-1 rounded-xl border border-slate-800">
+            <button data-speed="0.5" class="speed-btn py-1 text-[11px] font-medium rounded-lg transition-all">0.5x</button>
+            <button data-speed="0.75" class="speed-btn py-1 text-[11px] font-medium rounded-lg transition-all">0.75x</button>
+            <button data-speed="1" class="speed-btn py-1 text-[11px] font-medium rounded-lg transition-all">1x</button>
+            <button data-speed="1.25" class="speed-btn py-1 text-[11px] font-medium rounded-lg transition-all">1.25x</button>
+            <button data-speed="1.5" class="speed-btn py-1 text-[11px] font-medium rounded-lg transition-all">1.5x</button>
+            <button data-speed="2" class="speed-btn py-1 text-[11px] font-medium rounded-lg transition-all">2x</button>
+            <button data-speed="3" class="speed-btn py-1 text-[11px] font-medium rounded-lg transition-all">3x</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: 7 Themes, Vibrant Ink Swatches & Fonts -->
+      <div class="bg-slate-900/80 border border-slate-800/80 rounded-2xl p-4 flex flex-col gap-3.5">
+        <div>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Background Theme (7 Styles)</h2>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button data-theme="matte" class="theme-btn px-2.5 py-2 text-xs font-medium rounded-xl border transition-all">Matte Black Vibrant</button>
+            <button data-theme="parchment" class="theme-btn px-2.5 py-2 text-xs font-medium rounded-xl border transition-all">Aged Beige Parchment</button>
+            <button data-theme="midnight" class="theme-btn px-2.5 py-2 text-xs font-medium rounded-xl border transition-all">Midnight Cathedral</button>
+            <button data-theme="rubric" class="theme-btn px-2.5 py-2 text-xs font-medium rounded-xl border transition-all">Rubric Ivory Linen</button>
+            <button data-theme="moss" class="theme-btn px-2.5 py-2 text-xs font-medium rounded-xl border transition-all">Monastery Moss</button>
+            <button data-theme="obsidian" class="theme-btn px-2.5 py-2 text-xs font-medium rounded-xl border transition-all">Obsidian &amp; Gold</button>
+            <button data-theme="sandstone" class="theme-btn col-span-2 px-2.5 py-2 text-xs font-medium rounded-xl border transition-all">Warm Sandstone</button>
+          </div>
+        </div>
+
+        <!-- Vibrant Ink Accent Swatches -->
+        <div class="border-t border-slate-800 pt-3">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Vibrant Accent Ink</h2>
+            <span id="accentNameLabel" class="text-[11px] font-mono text-slate-300">Electric Orange</span>
+          </div>
+          <div id="accentSwatches" class="grid grid-cols-7 gap-2"></div>
+        </div>
+
+        <!-- Typography Controls -->
+        <div class="border-t border-slate-800 pt-3 grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[10px] uppercase tracking-wide text-slate-400 mb-1">Header Font</label>
+            <select id="headerFontSelect" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-2 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-amber-400">
+              <option value="Cinzel">Cinzel (Monumental)</option>
+              <option value="Playfair Display">Playfair Display</option>
+              <option value="Cormorant Garamond">Cormorant Garamond</option>
+              <option value="Space Grotesk">Space Grotesk</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10px] uppercase tracking-wide text-slate-400 mb-1">Scripture Font</label>
+            <select id="bodyFontSelect" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-2 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-amber-400">
+              <option value="Lora">Lora (Classic Readable)</option>
+              <option value="Marck Script">Marck Script (Calligraphy)</option>
+              <option value="Dancing Script">Dancing Script (Brush)</option>
+              <option value="Cormorant Garamond">Cormorant Garamond</option>
+              <option value="EB Garamond">EB Garamond (Bible)</option>
+              <option value="Playfair Display">Playfair Editorial</option>
+              <option value="Caveat">Caveat (Handwritten)</option>
+              <option value="JetBrains Mono">JetBrains Mono (Bold)</option>
+              <option value="Space Grotesk">Space Grotesk (Clean)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Font Size & Matte All-Accent Mode -->
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex-1">
+            <div class="flex justify-between text-[10px] uppercase tracking-wide text-slate-400 mb-1">
+              <span>Verse Size</span>
+              <span id="fontSizeVal" class="font-mono text-amber-300">40px</span>
+            </div>
+            <input id="fontSizeSlider" type="range" min="30" max="54" step="2" value="40" class="studio-scrubber w-full" />
+          </div>
+          <button id="fullAccentBtn" class="shrink-0 px-2.5 py-2 rounded-xl border text-[11px] font-semibold transition-all" title="Render entire verse text in the vibrant ink color (like your matte-black reference)">
+            All-Ink: OFF
+          </button>
+        </div>
+
+        <!-- Studio Toggles -->
+        <div class="border-t border-slate-800 pt-3 flex flex-col gap-2">
+          <button id="penToggleBtn" class="w-full flex items-center justify-between px-3.5 py-2 rounded-xl border text-xs font-medium transition-all">
+            <span>Show Gold Fountain Pen (No Hand)</span>
+            <span id="penToggleState" class="text-[11px] font-bold px-2 py-0.5 rounded-md">ON</span>
+          </button>
+
+          <button id="safeZoneToggleBtn" class="w-full flex items-center justify-between px-3.5 py-2 rounded-xl border text-xs font-medium transition-all">
+            <span>YT Shorts Safe-Zone Overlay</span>
+            <span id="safeZoneToggleState" class="text-[11px] font-bold px-2 py-0.5 rounded-md">ON</span>
+          </button>
+
+          <button id="soundToggleBtn" class="w-full flex items-center justify-between px-3.5 py-2 rounded-xl border text-xs font-medium transition-all">
+            <span>Fountain Pen Scratch SFX</span>
+            <span id="soundToggleState" class="text-[11px] font-bold px-2 py-0.5 rounded-md">OFF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 4: Export Resolution & 30fps Video Export -->
+      <div class="bg-slate-900/80 border border-slate-800/80 rounded-2xl p-4 flex flex-col gap-3">
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Export Resolution</h2>
+            <span id="exportFormatBadge" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-amber-400 font-mono font-semibold">MP4</span>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 bg-slate-950/60 p-1 rounded-xl border border-slate-800">
+            <button data-res="1080p" class="res-btn py-1.5 text-xs font-semibold rounded-lg transition-all">1080p (1080×1920)</button>
+            <button data-res="720p" class="res-btn py-1.5 text-xs font-medium rounded-lg transition-all">720p (720×1280)</button>
+          </div>
+        </div>
+
+        <button id="exportBtnSide" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 font-semibold text-sm shadow-lg shadow-amber-500/25 transition-all">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span id="exportBtnLabel">Export Video (30fps)</span>
+        </button>
+
+        <div id="exportProgressWrap" class="hidden w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+          <div id="exportProgressBar" class="bg-amber-400 h-full transition-all duration-150" style="width: 0%;"></div>
+        </div>
+
+        <p class="text-[11px] text-slate-400 text-center leading-snug">
+          Auto-hides YT Safe-Zone overlay during 30fps recording • Prefers H.264 MP4
+        </p>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================================
+       * 1. CANVAS & STRICT YOUTUBE SHORTS SAFE-ZONE GEOMETRY
+       * ========================================================================= */
+      const W = 1080;
+      const H = 1920;
+      const SAFE = {
+        left: 72,
+        textLeft: 82,
+        right: 880,
+        top: 90,
+        bottom: 1410,
+      };
+
+      const canvas = document.getElementById('stageCanvas');
+      const ctx = canvas.getContext('2d');
+
+      /* =========================================================================
+       * 2. COMPLETE CANON BOOK LISTS (66 PROTESTANT EN / 73 CATHOLIC ES)
+       * ========================================================================= */
+      const BOOKS_PROTESTANT_EN = [
+        { name: 'Genesis', id: 1 }, { name: 'Exodus', id: 2 }, { name: 'Leviticus', id: 3 },
+        { name: 'Numbers', id: 4 }, { name: 'Deuteronomy', id: 5 }, { name: 'Joshua', id: 6 },
+        { name: 'Judges', id: 7 }, { name: 'Ruth', id: 8 }, { name: '1 Samuel', id: 9 },
+        { name: '2 Samuel', id: 10 }, { name: '1 Kings', id: 11 }, { name: '2 Kings', id: 12 },
+        { name: '1 Chronicles', id: 13 }, { name: '2 Chronicles', id: 14 }, { name: 'Ezra', id: 15 },
+        { name: 'Nehemiah', id: 16 }, { name: 'Esther', id: 17 }, { name: 'Job', id: 18 },
+        { name: 'Psalms', id: 19 }, { name: 'Proverbs', id: 20 }, { name: 'Ecclesiastes', id: 21 },
+        { name: 'Song of Solomon', id: 22 }, { name: 'Isaiah', id: 23 }, { name: 'Jeremiah', id: 24 },
+        { name: 'Lamentations', id: 25 }, { name: 'Ezekiel', id: 26 }, { name: 'Daniel', id: 27 },
+        { name: 'Hosea', id: 28 }, { name: 'Joel', id: 29 }, { name: 'Amos', id: 30 },
+        { name: 'Obadiah', id: 31 }, { name: 'Jonah', id: 32 }, { name: 'Micah', id: 33 },
+        { name: 'Nahum', id: 34 }, { name: 'Habakkuk', id: 35 }, { name: 'Zephaniah', id: 36 },
+        { name: 'Haggai', id: 37 }, { name: 'Zechariah', id: 38 }, { name: 'Malachi', id: 39 },
+        { name: 'Matthew', id: 40 }, { name: 'Mark', id: 41 }, { name: 'Luke', id: 42 },
+        { name: 'John', id: 43 }, { name: 'Acts', id: 44 }, { name: 'Romans', id: 45 },
+        { name: '1 Corinthians', id: 46 }, { name: '2 Corinthians', id: 47 }, { name: 'Galatians', id: 48 },
+        { name: 'Ephesians', id: 49 }, { name: 'Philippians', id: 50 }, { name: 'Colossians', id: 51 },
+        { name: '1 Thessalonians', id: 52 }, { name: '2 Thessalonians', id: 53 }, { name: '1 Timothy', id: 54 },
+        { name: '2 Timothy', id: 55 }, { name: 'Titus', id: 56 }, { name: 'Philemon', id: 57 },
+        { name: 'Hebrews', id: 58 }, { name: 'James', id: 59 }, { name: '1 Peter', id: 60 },
+        { name: '2 Peter', id: 61 }, { name: '1 John', id: 62 }, { name: '2 John', id: 63 },
+        { name: '3 John', id: 64 }, { name: 'Jude', id: 65 }, { name: 'Revelation', id: 66 },
+      ];
+
+      const BOOKS_CATHOLIC_ES = [
+        { name: 'Genesis', id: 1 }, { name: 'Exodus', id: 2 }, { name: 'Leviticus', id: 3 },
+        { name: 'Numbers', id: 4 }, { name: 'Deuteronomy', id: 5 }, { name: 'Joshua', id: 6 },
+        { name: 'Judges', id: 7 }, { name: 'Ruth', id: 8 }, { name: '1 Samuel', id: 9 },
+        { name: '2 Samuel', id: 10 }, { name: '1 Kings', id: 11 }, { name: '2 Kings', id: 12 },
+        { name: '1 Chronicles', id: 13 }, { name: '2 Chronicles', id: 14 }, { name: 'Ezra', id: 15 },
+        { name: 'Nehemiah', id: 16 }, { name: 'Tobit', id: 68, deut: true }, { name: 'Judith', id: 69, deut: true },
+        { name: 'Esther', id: 17 }, { name: '1 Maccabees', id: 74, deut: true }, { name: '2 Maccabees', id: 75, deut: true },
+        { name: 'Job', id: 18 }, { name: 'Psalms', id: 19 }, { name: 'Proverbs', id: 20 },
+        { name: 'Ecclesiastes', id: 21 }, { name: 'Song of Solomon', id: 22 },
+        { name: 'Wisdom', id: 70, deut: true }, { name: 'Sirach', id: 71, deut: true },
+        { name: 'Isaiah', id: 23 }, { name: 'Jeremiah', id: 24 }, { name: 'Lamentations', id: 25 },
+        { name: 'Baruch', id: 72, deut: true }, { name: 'Ezekiel', id: 26 }, { name: 'Daniel', id: 27 },
+        { name: 'Hosea', id: 28 }, { name: 'Joel', id: 29 }, { name: 'Amos', id: 30 },
+        { name: 'Obadiah', id: 31 }, { name: 'Jonah', id: 32 }, { name: 'Micah', id: 33 },
+        { name: 'Nahum', id: 34 }, { name: 'Habakkuk', id: 35 }, { name: 'Zephaniah', id: 36 },
+        { name: 'Haggai', id: 37 }, { name: 'Zechariah', id: 38 }, { name: 'Malachi', id: 39 },
+        { name: 'Matthew', id: 40 }, { name: 'Mark', id: 41 }, { name: 'Luke', id: 42 },
+        { name: 'John', id: 43 }, { name: 'Acts', id: 44 }, { name: 'Romans', id: 45 },
+        { name: '1 Corinthians', id: 46 }, { name: '2 Corinthians', id: 47 }, { name: 'Galatians', id: 48 },
+        { name: 'Ephesians', id: 49 }, { name: 'Philippians', id: 50 }, { name: 'Colossians', id: 51 },
+        { name: '1 Thessalonians', id: 52 }, { name: '2 Thessalonians', id: 53 }, { name: '1 Timothy', id: 54 },
+        { name: '2 Timothy', id: 55 }, { name: 'Titus', id: 56 }, { name: 'Philemon', id: 57 },
+        { name: 'Hebrews', id: 58 }, { name: 'James', id: 59 }, { name: '1 Peter', id: 60 },
+        { name: '2 Peter', id: 61 }, { name: '1 John', id: 62 }, { name: '2 John', id: 63 },
+        { name: '3 John', id: 64 }, { name: 'Jude', id: 65 }, { name: 'Revelation', id: 66 },
+      ];
+
+      /* =========================================================================
+       * 3. 7 VISUAL THEMES & 7 VIBRANT INK SWATCHES
+       * ========================================================================= */
+      const ACCENTS = [
+        { key: 'orange',   name: 'Electric Orange',    hex: '#ff7b00' },
+        { key: 'cyan',     name: 'Bright Cyan',        hex: '#22d3ee' },
+        { key: 'green',    name: 'High-Viz Green',     hex: '#a3e635' },
+        { key: 'red',      name: 'Crimson Red',        hex: '#ff3b5c' },
+        { key: 'blue',     name: 'Royal Sky Blue',     hex: '#38bdf8' },
+        { key: 'yellow',   name: 'Warm Gold / Yellow', hex: '#facc15' },
+        { key: 'burgundy', name: 'Liturgical Burgundy',hex: '#9f1239' },
+      ];
+
+      const THEMES = {
+        matte: {
+          isDark: true,
+          bg: '#242424',
+          ink: '#f3f4f6',
+          muted: '#9ca3af',
+          badgeBg: 'rgba(255, 255, 255, 0.06)',
+          badgeBorder: 'rgba(255, 255, 255, 0.16)',
+          divider: 'rgba(255, 255, 255, 0.16)',
+        },
+        parchment: {
+          isDark: false,
+          bg: '#f4ebd9',
+          ink: '#2b2118',
+          muted: '#6b5742',
+          badgeBg: 'rgba(139, 30, 63, 0.08)',
+          badgeBorder: 'rgba(139, 30, 63, 0.28)',
+          divider: 'rgba(139, 105, 62, 0.35)',
+        },
+        midnight: {
+          isDark: true,
+          bg: '#0f172a',
+          ink: '#f8fafc',
+          muted: '#94a3b8',
+          badgeBg: 'rgba(234, 179, 8, 0.12)',
+          badgeBorder: 'rgba(234, 179, 8, 0.36)',
+          divider: 'rgba(234, 179, 8, 0.30)',
+        },
+        rubric: {
+          isDark: false,
+          bg: '#faf7f2',
+          ink: '#1c1917',
+          muted: '#57534e',
+          badgeBg: 'rgba(185, 28, 28, 0.08)',
+          badgeBorder: 'rgba(185, 28, 28, 0.30)',
+          divider: 'rgba(185, 28, 28, 0.28)',
+        },
+        moss: {
+          isDark: true,
+          bg: '#16221c',
+          ink: '#f3efe6',
+          muted: '#9cb3a6',
+          badgeBg: 'rgba(134, 239, 172, 0.10)',
+          badgeBorder: 'rgba(134, 239, 172, 0.30)',
+          divider: 'rgba(134, 239, 172, 0.25)',
+        },
+        obsidian: {
+          isDark: true,
+          bg: '#0a0a0c',
+          ink: '#ffffff',
+          muted: '#a1a1aa',
+          badgeBg: 'rgba(212, 175, 55, 0.12)',
+          badgeBorder: 'rgba(212, 175, 55, 0.42)',
+          divider: 'rgba(212, 175, 55, 0.36)',
+        },
+        sandstone: {
+          isDark: false,
+          bg: '#e7dfd1',
+          ink: '#292524',
+          muted: '#57534e',
+          badgeBg: 'rgba(154, 52, 18, 0.09)',
+          badgeBorder: 'rgba(154, 52, 18, 0.30)',
+          divider: 'rgba(120, 90, 60, 0.30)',
+        },
+      };
+
+      /* =========================================================================
+       * 4. DEFAULT CHANNEL PROFILES (SAVED INDEPENDENTLY IN LOCALSTORAGE)
+       * ========================================================================= */
+      const STORAGE_KEY = 'scripture_shorts_studio_v1';
+
+      function getDefaultProfiles() {
+        return {
+          en_prot: {
+            channelHandle: '@DailyBibleInOrder',
+            ep: 1,
+            bookIdx: 0,
+            chapter: 1,
+            startVerse: 1,
+            verseCount: 5,
+            translation: 'web',
+            theme: 'matte',
+            accent: 'orange',
+            headerFont: 'Cinzel',
+            bodyFont: 'JetBrains Mono',
+            fontSize: 38,
+            fullAccent: true,
+            hookTitle: 'Day 1 of Creation',
+            ctaLine: 'Next: Genesis 1:6–10 →',
+            versesText:
+              '1 Tap *Fetch from API* above to load *Genesis 1:1–5* live, or paste any verses here.\n' +
+              '2 Wrap key words in *asterisks* to highlight them in your vibrant accent color.\n' +
+              '3 Toggle *All-Ink* for the bold matte-black look, or switch fonts & themes anytime.',
+          },
+          es_cath: {
+            channelHandle: '@CatholicBibleInOrder',
+            ep: 1,
+            bookIdx: 0,
+            chapter: 1,
+            startVerse: 1,
+            verseCount: 5,
+            translation: 'dra',
+            theme: 'parchment',
+            accent: 'burgundy',
+            headerFont: 'Cinzel',
+            bodyFont: 'Lora',
+            fontSize: 44,
+            fullAccent: false,
+            hookTitle: 'Day 1 of Creation',
+            ctaLine: 'Next: Genesis 1:6–10 →',
+            versesText: '1 Tap *Fetch from API* to load *Genesis 1:1–5*.',
+          },
+        };
+      }
+
+      function loadProfiles() {
+        const defaults = getDefaultProfiles();
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaults;
+          const parsed = JSON.parse(raw);
+          return {
+            en_prot: Object.assign({}, defaults.en_prot, parsed.en_prot || {}),
+            es_cath: Object.assign({}, defaults.es_cath, parsed.es_cath?.translation === 'dra' ? parsed.es_cath : {}),
+          };
+        } catch {
+          return defaults;
+        }
+      }
+
+      const profiles = loadProfiles();
+
+      const state = {
+        activeChannel: 'en_prot',
+        speed: 1,
+        exportRes: '1080p',
+        showPen: true,
+        showSafeZone: true,
+        soundEnabled: false,
+        isPlaying: true,
+        isExporting: false,
+        currentTime: 0,
+        totalDuration: 0,
+        lastFrameTs: 0,
+        transitionDur: 0.72,
+        slides: [],
+        penPos: { x: 240, y: 240, lift: 1 },
+        prevPenPos: { x: 240, y: 240 },
+        textureCanvas: null,
+        textureKey: '',
+      };
+
+      function prof() {
+        return profiles[state.activeChannel];
+      }
+
+      function getBooks() {
+        return state.activeChannel === 'en_prot' ? BOOKS_PROTESTANT_EN : BOOKS_CATHOLIC_ES;
+      }
+
+      function getAccentHex() {
+        const found = ACCENTS.find((a) => a.key === prof().accent);
+        return found ? found.hex : '#ff7b00';
+      }
+
+      function saveProfiles() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(profiles));
+        } catch {
+          // Ignore storage quota / private mode errors
+        }
+      }
+
+      /* =========================================================================
+       * 5. WEB AUDIO API PROCEDURAL FOUNTAIN-PEN SCRATCH SFX
+       * ========================================================================= */
+      const penAudio = {
+        ctx: null, gainNode: null, filterNode: null, ready: false,
+        init() {
+          if (this.ready) return;
+          try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            this.ctx = new AudioCtx();
+            const len = this.ctx.sampleRate * 2;
+            const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+            const data = buf.getChannelData(0);
+            let b0 = 0, b1 = 0, b2 = 0;
+            for (let i = 0; i < len; i++) {
+              const w = Math.random() * 2 - 1;
+              b0 = 0.996 * b0 + w * 0.028;
+              b1 = 0.980 * b1 + w * 0.034;
+              b2 = 0.942 * b2 + w * 0.048;
+              data[i] = (b0 + b1 + b2 + w * 0.14) * 0.30;
+            }
+            const src = this.ctx.createBufferSource();
+            src.buffer = buf;
+            src.loop = true;
+
+            this.filterNode = this.ctx.createBiquadFilter();
+            this.filterNode.type = 'bandpass';
+            this.filterNode.frequency.value = 2600;
+            this.filterNode.Q.value = 1.9;
+
+            this.gainNode = this.ctx.createGain();
+            this.gainNode.gain.value = 0;
+
+            src.connect(this.filterNode);
+            this.filterNode.connect(this.gainNode);
+            this.gainNode.connect(this.ctx.destination);
+            this.recordDest = this.ctx.createMediaStreamDestination();
+            this.gainNode.connect(this.recordDest);
+            src.start();
+            this.ready = true;
+          } catch (err) {
+            console.warn('Web Audio skipped:', err);
+          }
+        },
+        update(isWriting, velocity) {
+          if (!this.ready || !this.ctx || !this.gainNode) return;
+          const now = this.ctx.currentTime;
+          if (!state.soundEnabled || !state.isPlaying || !isWriting) {
+            this.gainNode.gain.setTargetAtTime(0, now, 0.025);
+            return;
+          }
+          if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+          const v = Math.min(1, Math.max(0.18, velocity / 22));
+          this.filterNode.frequency.setTargetAtTime(2400 + v * 950, now, 0.03);
+          this.gainNode.gain.setTargetAtTime(0.032 * v, now, 0.02);
+        },
+      };
+
+      /* =========================================================================
+       * 6. HELPERS & OFFSCREEN-CACHED BACKGROUND TEXTURE ENGINE (7 THEMES)
+       * ========================================================================= */
+      const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+      const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+      const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      const lerp = (a, b, t) => a + (b - a) * t;
+
+      function formatTime(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+      }
+
+      function fontString(family, size, weight = '600', italic = false) {
+        const isScript = family === 'Marck Script' || family === 'Dancing Script' || family === 'Caveat';
+        const w = family === 'Marck Script' ? '400' : weight;
+        const fallback = isScript ? 'cursive' : family === 'JetBrains Mono' ? 'monospace' : 'serif';
+        return `${italic ? 'italic ' : ''}${w} ${Math.round(size)}px "${family}", ${fallback}`;
+      }
+
+      function getBoardTexture(themeKey) {
+        if (state.textureCanvas && state.textureKey === themeKey) return state.textureCanvas;
+        const off = document.createElement('canvas');
+        off.width = W;
+        off.height = H;
+        const octx = off.getContext('2d');
+        const pal = THEMES[themeKey];
+
+        octx.fillStyle = pal.bg;
+        octx.fillRect(0, 0, W, H);
+
+        if (themeKey === 'matte') {
+          // Matches flat matte-black charcoal screenshot with subtle edge depth
+          const vig = octx.createRadialGradient(W * 0.5, H * 0.42, 180, W * 0.5, H * 0.5, H * 0.68);
+          vig.addColorStop(0, '#272727');
+          vig.addColorStop(0.75, '#222222');
+          vig.addColorStop(1, '#191919');
+          octx.fillStyle = vig;
+          octx.fillRect(0, 0, W, H);
+          // Subtle inner matte frame
+          octx.strokeStyle = 'rgba(255,255,255,0.04)';
+          octx.lineWidth = 2;
+          octx.strokeRect(24, 24, W - 48, H - 48);
+        } else if (themeKey === 'parchment') {
+          const grad = octx.createRadialGradient(W * 0.48, H * 0.38, 90, W * 0.5, H * 0.5, H * 0.72);
+          grad.addColorStop(0, '#f8f1e2');
+          grad.addColorStop(0.72, '#f1e5cd');
+          grad.addColorStop(1, '#dfd0b2');
+          octx.fillStyle = grad;
+          octx.fillRect(0, 0, W, H);
+
+          // Fine paper grain speckles
+          octx.fillStyle = 'rgba(120, 88, 52, 0.045)';
+          for (let i = 0; i < 1800; i++) {
+            const gx = ((i * 7919) % W);
+            const gy = ((i * 6271) % H);
+            octx.fillRect(gx, gy, 2, 2);
+          }
+
+          // Subtle antique double border inside safe frame
+          octx.strokeStyle = 'rgba(139, 105, 62, 0.25)';
+          octx.lineWidth = 2;
+          octx.strokeRect(36, 36, W - 72, H - 72);
+          octx.strokeStyle = 'rgba(139, 105, 62, 0.15)';
+          octx.strokeRect(46, 46, W - 92, H - 92);
+        } else if (themeKey === 'midnight') {
+          const grad = octx.createRadialGradient(W * 0.45, H * 0.30, 60, W * 0.5, H * 0.5, H * 0.74);
+          grad.addColorStop(0, '#1e293b');
+          grad.addColorStop(0.65, '#0f172a');
+          grad.addColorStop(1, '#070b14');
+          octx.fillStyle = grad;
+          octx.fillRect(0, 0, W, H);
+        } else if (themeKey === 'rubric') {
+          const grad = octx.createLinearGradient(0, 0, 0, H);
+          grad.addColorStop(0, '#fcfaf6');
+          grad.addColorStop(1, '#f3ede2');
+          octx.fillStyle = grad;
+          octx.fillRect(0, 0, W, H);
+          // Delicate rubric red outer margin rule
+          octx.strokeStyle = 'rgba(185, 28, 28, 0.24)';
+          octx.lineWidth = 2;
+          octx.strokeRect(40, 40, W - 80, H - 80);
+        } else if (themeKey === 'moss') {
+          const grad = octx.createRadialGradient(W * 0.45, H * 0.35, 80, W * 0.5, H * 0.5, H * 0.72);
+          grad.addColorStop(0, '#1e3028');
+          grad.addColorStop(0.7, '#16221c');
+          grad.addColorStop(1, '#0d1511');
+          octx.fillStyle = grad;
+          octx.fillRect(0, 0, W, H);
+        } else if (themeKey === 'obsidian') {
+          const grad = octx.createRadialGradient(W * 0.5, H * 0.35, 50, W * 0.5, H * 0.5, H * 0.7);
+          grad.addColorStop(0, '#141418');
+          grad.addColorStop(0.65, '#0a0a0c');
+          grad.addColorStop(1, '#050506');
+          octx.fillStyle = grad;
+          octx.fillRect(0, 0, W, H);
+          octx.strokeStyle = 'rgba(212, 175, 55, 0.26)';
+          octx.lineWidth = 2;
+          octx.strokeRect(36, 36, W - 72, H - 72);
+        } else if (themeKey === 'sandstone') {
+          const grad = octx.createRadialGradient(W * 0.45, H * 0.38, 90, W * 0.5, H * 0.5, H * 0.74);
+          grad.addColorStop(0, '#efe8dc');
+          grad.addColorStop(0.7, '#e5dccb');
+          grad.addColorStop(1, '#d5c8b3');
+          octx.fillStyle = grad;
+          octx.fillRect(0, 0, W, H);
+        }
+
+        state.textureCanvas = off;
+        state.textureKey = themeKey;
+        return off;
+      }
+
+      /* =========================================================================
+       * 7. AUTO-WRAP & AUTO-PAGINATION SCRIPTURE LAYOUT ENGINE
+       * ========================================================================= */
+      function parseInlineTokens(rawText) {
+        // Splits by *accent* phrases into word tokens preserving emphasis flag
+        const parts = rawText.split(/(\*[^*]+\*)/g);
+        const words = [];
+        let spaceBefore = true;
+        for (const part of parts) {
+          if (!part) continue;
+          const isAccent = part.startsWith('*') && part.endsWith('*') && part.length > 2;
+          const clean = isAccent ? part.slice(1, -1) : part;
+          clean.trim().split(/\s+/).filter(Boolean).forEach((w, i) => {
+            words.push({ text: w, accent: isAccent, glue: i === 0 && !spaceBefore && !/^\s/.test(clean) });
+          });
+          spaceBefore = /\s$/.test(clean);
+        }
+        return words;
+      }
+
+      function parseVersesFromText(text) {
+        const rawLines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+        return rawLines.map((line) => {
+          const m = line.match(/^(\d{1,3})[\s.:–-]+(.+)$/);
+          if (m) return { num: m[1], body: m[2].trim() };
+          return { num: '', body: line };
+        });
+      }
+
+      function verseRange(p) {
+        const verses = parseVersesFromText(p.versesText);
+        if (verses.length && verses.every((v) => v.num)) {
+          return { first: Number(verses[0].num), last: Number(verses[verses.length - 1].num) };
+        }
+        return { first: p.startVerse, last: p.startVerse + p.verseCount - 1 };
+      }
+
+      function buildSlidesFromProfile() {
+        const p = prof();
+        const books = getBooks();
+        const bookObj = books[p.bookIdx] || books[0];
+        const { first, last } = verseRange(p);
+        const refRange = last > first ? `${p.chapter}:${first}–${last}` : `${p.chapter}:${first}`;
+        const refLabel = `${bookObj.name} ${refRange}`;
+        const epTag = `EP. ${String(p.ep).padStart(3, '0')}`;
+
+        const verses = parseVersesFromText(p.versesText);
+        const baseFontSize = p.fontSize || 40;
+        const isScript = p.bodyFont === 'Marck Script' || p.bodyFont === 'Dancing Script' || p.bodyFont === 'Caveat';
+        const effectiveSize = isScript ? Math.round(baseFontSize * 1.15) : baseFontSize;
+        const lineHeight = Math.round(effectiveSize * 1.44);
+        const verseGap = Math.round(effectiveSize * 0.72);
+        const maxW = SAFE.right - SAFE.textLeft - 12;
+
+        // Pre-wrap every verse into visual lines with exact X measurements
+        ctx.save();
+        const wrappedVerses = verses.map((v, vIdx) => {
+          const words = parseInlineTokens(v.body);
+          const lines = [];
+          let curSegments = [];
+          let curX = 0;
+
+          // Verse number prefix on first line
+          if (v.num) {
+            const numSz = Math.round(effectiveSize * 0.72);
+            ctx.font = fontString(p.headerFont, numSz, '700');
+            const numText = `${v.num} `;
+            const numW = ctx.measureText(numText).width + 6;
+            curSegments.push({ text: numText, xOffset: 0, w: numW, isNum: true, accent: true, size: numSz });
+            curX = numW;
+          }
+
+          ctx.font = fontString(p.bodyFont, effectiveSize, '600');
+          const spaceW = ctx.measureText(' ').width;
+
+          for (const word of words) {
+            ctx.font = fontString(p.bodyFont, effectiveSize, word.accent ? '700' : '600');
+            const wWidth = ctx.measureText(word.text).width;
+            const addSpace = !word.glue && curSegments.length > 0 && !curSegments[curSegments.length - 1].isNum ? spaceW : 0;
+
+            if (curX + addSpace + wWidth > maxW && curSegments.length > 0) {
+              lines.push(curSegments);
+              curSegments = [{ text: word.text, xOffset: 0, w: wWidth, accent: word.accent, size: effectiveSize }];
+              curX = wWidth;
+            } else {
+              // Merge adjacent segments with same accent flag for smoother pen glide
+              const prev = curSegments[curSegments.length - 1];
+              if (prev && !prev.isNum && prev.accent === word.accent) {
+                prev.text += (word.glue ? '' : ' ') + word.text;
+                prev.w = ctx.measureText(prev.text).width;
+                curX = prev.xOffset + prev.w;
+              } else {
+                const startX = curX + addSpace;
+                curSegments.push({ text: word.text, xOffset: startX, w: wWidth, accent: word.accent, size: effectiveSize });
+                curX = startX + wWidth;
+              }
+            }
+          }
+          if (curSegments.length) lines.push(curSegments);
+
+          return {
+            label: v.num ? `V.${v.num}` : `Line ${vIdx + 1}`,
+            lines,
+            height: lines.length * lineHeight,
+          };
+        });
+        ctx.restore();
+
+        // Paginate wrapped verses into slides strictly above SAFE.bottom (1410)
+        const hasHook = Boolean(p.hookTitle && p.hookTitle.trim());
+        const firstSlideStartY = hasHook ? 298 : 228;
+        const otherSlideStartY = 228;
+        const ctaReserve = p.ctaLine && p.ctaLine.trim() ? 92 : 24;
+
+        const maxLines = Math.max(1, Math.floor((SAFE.bottom - ctaReserve - firstSlideStartY) / lineHeight));
+        const chunks = wrappedVerses.flatMap((wv) => {
+          if (wv.lines.length <= maxLines) return [wv];
+          const parts = [];
+          for (let i = 0; i < wv.lines.length; i += maxLines) {
+            const lines = wv.lines.slice(i, i + maxLines);
+            parts.push({ label: `${wv.label} (${parts.length + 1})`, lines, height: lines.length * lineHeight });
+          }
+          return parts;
+        });
+
+        const pageBuckets = [];
+        let bucket = [];
+        let yCursor = firstSlideStartY;
+
+        for (let i = 0; i < chunks.length; i++) {
+          const wv = chunks[i];
+          const isLastVerse = i === chunks.length - 1;
+          const maxAllowedY = SAFE.bottom - (isLastVerse ? ctaReserve : 32);
+
+          if (bucket.length > 0 && yCursor + wv.height > maxAllowedY) {
+            pageBuckets.push(bucket);
+            bucket = [];
+            yCursor = otherSlideStartY;
+          }
+
+          bucket.push({ wv, startY: yCursor });
+          yCursor += wv.height + verseGap;
+        }
+        if (bucket.length) pageBuckets.push(bucket);
+        if (!pageBuckets.length) pageBuckets.push([]);
+
+        // Convert each page bucket into timed animation items
+        const slides = [];
+        let globalT = 0;
+
+        pageBuckets.forEach((b, sIdx) => {
+          const items = [];
+          const steps = [];
+          let cursor = sIdx === 0 ? 0.30 : 0.45;
+          const isFirst = sIdx === 0;
+          const isLast = sIdx === pageBuckets.length - 1;
+
+          // Optional Hook Title on Slide 1
+          if (isFirst && hasHook) {
+            steps.push({ label: 'Title', localTime: cursor });
+            items.push({
+              type: 'hookTitle',
+              text: p.hookTitle.trim(),
+              x: SAFE.textLeft,
+              y: 222,
+              size: 34,
+              t0: cursor,
+              dur: Math.min(1.6, Math.max(0.65, p.hookTitle.trim().length * 0.045)),
+            });
+            cursor += items[items.length - 1].dur + 0.16;
+            items.push({
+              type: 'divider',
+              x1: SAFE.textLeft,
+              x2: SAFE.textLeft + 220,
+              y: 244,
+              t0: cursor,
+              dur: 0.36,
+            });
+            cursor += 0.44;
+          }
+
+          // Verse lines
+          b.forEach(({ wv, startY }) => {
+            steps.push({ label: wv.label, localTime: cursor });
+            wv.lines.forEach((segs, lIdx) => {
+              const baselineY = startY + (lIdx + 1) * lineHeight - Math.round(lineHeight * 0.25);
+              segs.forEach((seg) => {
+                const dur = seg.isNum ? 0.22 : Math.max(0.24, seg.text.length * 0.042);
+                items.push({
+                  type: 'segment',
+                  text: seg.text,
+                  x: SAFE.textLeft + seg.xOffset,
+                  y: baselineY,
+                  w: seg.w,
+                  size: seg.size,
+                  isNum: !!seg.isNum,
+                  accent: !!seg.accent,
+                  t0: cursor,
+                  dur,
+                });
+                cursor += dur;
+              });
+              cursor += 0.06;
+            });
+            cursor += 0.28;
+          });
+
+          // End-of-Short CTA on final slide (strictly above y=1410)
+          if (isLast && p.ctaLine && p.ctaLine.trim()) {
+            const ctaY = Math.min(SAFE.bottom - 34, Math.max(yCursor + 34, 1280));
+            items.push({
+              type: 'cta',
+              text: p.ctaLine.trim(),
+              x: SAFE.textLeft,
+              y: ctaY,
+              t0: cursor + 0.15,
+              dur: 0.55,
+            });
+            cursor += 0.70;
+          }
+
+          const holdDur = isLast ? 2.4 : 1.5;
+          const duration = cursor + holdDur;
+          slides.push({
+            index: sIdx,
+            totalSlides: pageBuckets.length,
+            epTag,
+            refLabel,
+            items,
+            steps,
+            startTime: globalT,
+            endTime: globalT + duration,
+            duration,
+          });
+          globalT += duration;
+        });
+
+        state.slides = slides;
+        state.totalDuration = globalT;
+        state.currentTime = Math.min(state.currentTime, state.totalDuration);
+
+        els.scrubber.max = state.totalDuration.toFixed(2);
+        els.totTime.textContent = formatTime(state.totalDuration);
+        rebuildStepPills();
+        renderFrame(state.currentTime);
+      }
+
+      /* =========================================================================
+       * 8. CANVAS PRIMITIVES, FOUNTAIN PEN & YT SAFE-ZONE OVERLAY
+       * ========================================================================= */
+      function drawHeaderBadges(slide, pal, accentHex) {
+        const p = prof();
+        const leftX = SAFE.textLeft;
+        const y = 90;
+        const h = 52;
+        const epW = 148;
+        const gap = 12;
+        const refW = SAFE.right - leftX - epW - gap - 6;
+
+        ctx.save();
+        // Left Episode Pill
+        ctx.fillStyle = pal.badgeBg;
+        ctx.strokeStyle = accentHex;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.roundRect(leftX, y, epW, h, 14);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.font = '700 21px Inter, sans-serif';
+        ctx.fillStyle = accentHex;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(slide.epTag, leftX + epW / 2, y + h / 2 + 1);
+
+        // Right Reference Pill (Book + Chapter:Verses + Slide indicator if multi-slide)
+        const rx = leftX + epW + gap;
+        ctx.fillStyle = pal.badgeBg;
+        ctx.strokeStyle = pal.badgeBorder;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.roundRect(rx, y, refW, h, 14);
+        ctx.fill();
+        ctx.stroke();
+
+        const slideSuffix = slide.totalSlides > 1 ? `  (${slide.index + 1}/${slide.totalSlides})` : '';
+        ctx.font = fontString(p.headerFont, 24, '700');
+        ctx.fillStyle = pal.ink;
+        ctx.fillText(slide.refLabel.toUpperCase() + slideSuffix, rx + refW / 2, y + h / 2 + 1);
+        ctx.restore();
+      }
+
+      function drawRevealedText(text, x, y, font, color, prog, glowColor = null) {
+        if (prog <= 0) return null;
+        const p = clamp01(prog);
+        ctx.save();
+        ctx.font = font;
+        const fullW = ctx.measureText(text).width;
+        const revealW = fullW * p;
+
+        if (p < 1) {
+          ctx.beginPath();
+          const left = x - 12;
+          const top = y - 64;
+          const bottom = y + 28;
+          ctx.moveTo(left, top);
+          ctx.lineTo(x + revealW + 8, top);
+          ctx.lineTo(x + revealW - 4, bottom);
+          ctx.lineTo(left, bottom);
+          ctx.closePath();
+          ctx.clip();
+        }
+
+        if (glowColor) {
+          ctx.shadowColor = glowColor;
+          ctx.shadowBlur = 10;
+        }
+        ctx.fillStyle = color;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillText(text, x, y);
+        ctx.restore();
+
+        const oscY = p < 1 ? Math.sin(p * text.length * 4.8) * 5.2 : 0;
+        return { x: x + revealW, y: y - 10 + oscY };
+      }
+
+      function drawOrnamentalDivider(item, prog, accentHex) {
+        if (prog <= 0) return null;
+        const t = easeOutCubic(clamp01(prog));
+        const curX = lerp(item.x1, item.x2, t);
+        ctx.save();
+        ctx.strokeStyle = accentHex;
+        ctx.lineWidth = 3.5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(item.x1, item.y);
+        ctx.lineTo(curX, item.y);
+        ctx.stroke();
+        ctx.restore();
+        return { x: curX, y: item.y };
+      }
+
+      function drawFountainPen(x, y, lift, inkHex, isDarkTheme) {
+        if (!state.showPen || lift >= 0.99) return;
+        const liftPx = lift * 32;
+        const alpha = clamp01(1 - Math.max(0, (lift - 0.62) / 0.38));
+        const angleRad = -0.62;
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+
+        // Subtle ink sheen at nib contact
+        if (lift < 0.15) {
+          const glow = ctx.createRadialGradient(x, y, 1, x, y, 15);
+          glow.addColorStop(0, inkHex);
+          glow.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.save();
+          ctx.globalAlpha = 0.30 * (1 - lift / 0.15);
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(x, y, 15, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Cast shadow
+        ctx.save();
+        ctx.translate(x + 14 + liftPx * 0.9, y + 16 + liftPx * 0.85);
+        ctx.rotate(angleRad + 0.14);
+        ctx.fillStyle = isDarkTheme ? 'rgba(0, 0, 0, 0.50)' : 'rgba(28, 25, 23, 0.18)';
+        ctx.beginPath();
+        ctx.roundRect(4, -9, 256, 18, 9);
+        ctx.fill();
+        ctx.restore();
+
+        // Anchor precisely at writing tip (0,0)
+        ctx.translate(x + liftPx * 0.35, y - liftPx);
+        ctx.rotate(angleRad);
+
+        // Ink droplet tip
+        ctx.fillStyle = inkHex;
+        ctx.beginPath();
+        ctx.arc(0, 0, 2.8, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Sculpted 18K Gold Fountain Nib
+        const nibGrad = ctx.createLinearGradient(0, -8, 0, 8);
+        nibGrad.addColorStop(0, '#fef08a');
+        nibGrad.addColorStop(0.5, '#d4af37');
+        nibGrad.addColorStop(1, '#854d0e');
+        ctx.fillStyle = nibGrad;
+        ctx.beginPath();
+        ctx.moveTo(1, 0);
+        ctx.lineTo(18, -7.5);
+        ctx.lineTo(36, -6.5);
+        ctx.lineTo(36, 6.5);
+        ctx.lineTo(18, 7.5);
+        ctx.closePath();
+        ctx.fill();
+
+        // Nib slit & breather hole
+        ctx.strokeStyle = '#422006';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(2, 0);
+        ctx.lineTo(18, 0);
+        ctx.stroke();
+        ctx.fillStyle = '#422006';
+        ctx.beginPath();
+        ctx.arc(19, 0, 1.8, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Gold collar ring
+        ctx.fillStyle = nibGrad;
+        ctx.fillRect(36, -8, 7, 16);
+
+        // Tapered black lacquer grip
+        ctx.fillStyle = '#18181b';
+        ctx.beginPath();
+        ctx.moveTo(43, -8.5);
+        ctx.lineTo(96, -12.5);
+        ctx.lineTo(96, 12.5);
+        ctx.lineTo(43, 8.5);
+        ctx.closePath();
+        ctx.fill();
+
+        // Accent gold band
+        ctx.fillStyle = nibGrad;
+        ctx.fillRect(96, -12.5, 10, 25);
+
+        // Deep obsidian lacquer barrel
+        const barrelGrad = ctx.createLinearGradient(0, -13, 0, 13);
+        barrelGrad.addColorStop(0, '#3f3f46');
+        barrelGrad.addColorStop(0.45, '#18181b');
+        barrelGrad.addColorStop(1, '#09090b');
+        ctx.fillStyle = barrelGrad;
+        ctx.beginPath();
+        ctx.roundRect(106, -12.5, 160, 25, [2, 11, 11, 2]);
+        ctx.fill();
+
+        // Specular highlight
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
+        ctx.fillRect(114, -8.5, 136, 3.2);
+
+        // Gold pocket clip
+        ctx.fillStyle = nibGrad;
+        ctx.beginPath();
+        ctx.roundRect(174, -17.5, 80, 5.2, 2.5);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function drawYouTubeShortsOverlay() {
+        if (!state.showSafeZone || state.isExporting) return;
+        const p = prof();
+        const pal = THEMES[p.theme];
+
+        ctx.save();
+        ctx.fillStyle = 'rgba(239, 68, 68, 0.08)';
+        ctx.fillRect(0, SAFE.bottom, W, H - SAFE.bottom);
+        ctx.fillRect(SAFE.right, 0, W - SAFE.right, SAFE.bottom);
+
+        ctx.strokeStyle = 'rgba(239, 68, 68, 0.72)';
+        ctx.lineWidth = 3;
+        ctx.setLineDash([14, 10]);
+        ctx.beginPath();
+        ctx.moveTo(SAFE.right, 0);
+        ctx.lineTo(SAFE.right, SAFE.bottom);
+        ctx.moveTo(0, SAFE.bottom);
+        ctx.lineTo(W, SAFE.bottom);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = 'rgba(220, 38, 38, 0.92)';
+        ctx.beginPath();
+        ctx.roundRect(SAFE.textLeft, SAFE.bottom + 14, 595, 42, 10);
+        ctx.fill();
+        ctx.font = '700 22px Inter, sans-serif';
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('YT Shorts UI Zone (Auto-hidden on Export)', SAFE.textLeft + 16, SAFE.bottom + 35);
+
+        const btnX = 985;
+        const buttons = [
+          { y: 940, label: '84K', icon: '👍' },
+          { y: 1070, label: 'Dislike', icon: '👎' },
+          { y: 1200, label: '1.2K', icon: '💬' },
+          { y: 1330, label: 'Share', icon: '↪' },
+          { y: 1460, label: 'Remix', icon: '↻' },
+        ];
+        buttons.forEach((b) => {
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.45)';
+          ctx.beginPath();
+          ctx.arc(btnX, b.y, 38, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+          ctx.font = '700 28px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(b.icon, btnX, b.y + 1);
+          ctx.font = '600 20px Inter, sans-serif';
+          ctx.fillStyle = pal.isDark ? 'rgba(248, 250, 252, 0.78)' : 'rgba(15, 23, 42, 0.75)';
+          ctx.fillText(b.label, btnX, b.y + 55);
+        });
+
+        // Bottom mock channel bar
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.40)';
+        ctx.beginPath();
+        ctx.roundRect(48, 1515, 815, 260, 24);
+        ctx.fill();
+        ctx.fillStyle = getAccentHex();
+        ctx.beginPath();
+        ctx.arc(104, 1578, 28, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+        ctx.font = '700 27px Inter, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(p.channelHandle, 148, 1578);
+
+        ctx.font = '500 25px Inter, sans-serif';
+        const curSlide = state.slides[0];
+        ctx.fillText(curSlide ? `${curSlide.epTag} • ${curSlide.refLabel}` : 'Scripture Shorts', 76, 1656);
+        ctx.fillText(state.activeChannel === 'en_prot' ? 'Read the Entire Bible in Order #shorts' : 'The Catholic Bible in Order #shorts', 76, 1700);
+        ctx.restore();
+      }
+
+      /* =========================================================================
+       * 9. MASTER SCENE RENDERER & SMOOTH PAGE-SLIDE TRANSITIONS
+       * ========================================================================= */
+      function renderSlide(slide, localT, pal, accentHex) {
+        const p = prof();
+        drawHeaderBadges(slide, pal, accentHex);
+
+        let activeTip = null;
+        let lastCompletedTip = null;
+        let nextUpcomingTip = null;
+
+        for (const item of slide.items) {
+          if (localT < item.t0) continue;
+          const prog = clamp01((localT - item.t0) / Math.max(0.001, item.dur));
+          let tip = null;
+
+          if (item.type === 'hookTitle') {
+            const fnt = fontString(p.headerFont, item.size, '700');
+            tip = drawRevealedText(item.text, item.x, item.y, fnt, accentHex, prog, pal.isDark ? accentHex : null);
+          } else if (item.type === 'divider') {
+            tip = drawOrnamentalDivider(item, prog, accentHex);
+          } else if (item.type === 'segment') {
+            const useAccent = item.isNum || item.accent || p.fullAccent;
+            const col = useAccent ? accentHex : pal.ink;
+            const fnt = item.isNum
+              ? fontString(p.headerFont, item.size, '700')
+              : fontString(p.bodyFont, item.size, item.accent ? '700' : '600');
+            const glow = pal.isDark && (item.accent || p.fullAccent) ? 'rgba(0,0,0,0)' : null;
+            tip = drawRevealedText(item.text, item.x, item.y, fnt, col, prog, glow);
+          } else if (item.type === 'cta') {
+            ctx.save();
+            ctx.globalAlpha = easeOutCubic(prog);
+            ctx.font = fontString(p.headerFont, 26, '700');
+            ctx.fillStyle = accentHex;
+            ctx.textAlign = 'left';
+            ctx.fillText(item.text, item.x, item.y);
+            ctx.restore();
+          }
+
+          if (tip) {
+            if (prog < 1) activeTip = tip;
+            else lastCompletedTip = tip;
+          }
+        }
+
+        if (!activeTip && lastCompletedTip) {
+          const soonest = slide.items.find((it) => it.t0 > localT && it.type !== 'cta');
+          if (soonest) {
+            const prevEnd = slide.items
+              .filter((it) => it.t0 + it.dur <= localT && it.type !== 'cta')
+              .reduce((mx, it) => Math.max(mx, it.t0 + it.dur), 0);
+            const gp = clamp01((localT - prevEnd) / Math.max(0.05, soonest.t0 - prevEnd));
+            const tx = soonest.x ?? soonest.x1 ?? lastCompletedTip.x;
+            const ty = soonest.y ?? lastCompletedTip.y;
+            nextUpcomingTip = {
+              x: lerp(lastCompletedTip.x, tx, easeInOutCubic(gp)),
+              y: lerp(lastCompletedTip.y, ty, easeInOutCubic(gp)),
+              lift: Math.sin(gp * Math.PI) * 0.72 + 0.16,
+            };
+          }
+        }
+
+        return { activeTip, nextUpcomingTip, lastCompletedTip };
+      }
+
+      let exportCanvas720 = null;
+      let exportCtx720 = null;
+
+      function renderFrame(t) {
+        const p = prof();
+        const pal = THEMES[p.theme] || THEMES.matte;
+        const accentHex = getAccentHex();
+
+        ctx.drawImage(getBoardTexture(p.theme), 0, 0);
+        if (!state.slides.length) return;
+
+        let sIdx = state.slides.length - 1;
+        for (let i = 0; i < state.slides.length; i++) {
+          if (t < state.slides[i].endTime) {
+            sIdx = i;
+            break;
+          }
+        }
+
+        const curSlide = state.slides[sIdx];
+        const localT = Math.max(0, t - curSlide.startTime);
+        highlightActiveStepPill(t);
+
+        let penRes = { activeTip: null, nextUpcomingTip: null, lastCompletedTip: null };
+
+        if (sIdx > 0 && localT < state.transitionDur) {
+          const pt = easeInOutCubic(localT / state.transitionDur);
+          const prevSlide = state.slides[sIdx - 1];
+
+          ctx.save();
+          ctx.globalAlpha = 1 - pt;
+          ctx.translate(0, -pt * 220);
+          renderSlide(prevSlide, prevSlide.duration, pal, accentHex);
+          ctx.restore();
+
+          ctx.save();
+          ctx.globalAlpha = pt;
+          ctx.translate(0, (1 - pt) * 190);
+          penRes = renderSlide(curSlide, localT, pal, accentHex);
+          ctx.restore();
+        } else {
+          penRes = renderSlide(curSlide, localT, pal, accentHex);
+        }
+
+        let isWritingNow = false;
+        if (penRes.activeTip) {
+          state.penPos = { x: penRes.activeTip.x, y: penRes.activeTip.y, lift: 0 };
+          isWritingNow = true;
+          drawFountainPen(penRes.activeTip.x, penRes.activeTip.y, 0, accentHex, pal.isDark);
+        } else if (penRes.nextUpcomingTip) {
+          state.penPos = { x: penRes.nextUpcomingTip.x, y: penRes.nextUpcomingTip.y, lift: penRes.nextUpcomingTip.lift };
+          drawFountainPen(penRes.nextUpcomingTip.x, penRes.nextUpcomingTip.y, penRes.nextUpcomingTip.lift, accentHex, pal.isDark);
+        } else if (penRes.lastCompletedTip) {
+          const sinceLast = Math.max(0, localT - (curSlide.duration - 2.0));
+          drawFountainPen(penRes.lastCompletedTip.x, penRes.lastCompletedTip.y, clamp01(sinceLast / 0.55), accentHex, pal.isDark);
+        }
+
+        const vel = Math.hypot(state.penPos.x - state.prevPenPos.x, state.penPos.y - state.prevPenPos.y);
+        state.prevPenPos.x = state.penPos.x;
+        state.prevPenPos.y = state.penPos.y;
+        penAudio.update(isWritingNow, vel);
+
+        drawYouTubeShortsOverlay();
+
+        if (state.isExporting && state.exportRes === '720p' && exportCtx720) {
+          exportCtx720.drawImage(canvas, 0, 0, 720, 1280);
+        }
+
+        const slideNote = curSlide.totalSlides > 1 ? ` • Slide ${curSlide.index + 1}/${curSlide.totalSlides}` : '';
+        els.activeSlideDesc.textContent = `${curSlide.epTag} • ${curSlide.refLabel}${slideNote}`;
+      }
+
+      /* =========================================================================
+       * 10. PUBLIC API FETCHER (EN: bible-api.com | ES: bolls.life)
+       * ========================================================================= */
+      // Chapters per book id (66 shared books, then the deuterocanonical ids used above)
+      const CHAPTERS = [0,50,40,27,36,34,24,21,4,31,24,22,25,29,36,10,13,10,42,150,31,12,8,66,52,5,48,12,14,3,9,1,4,7,3,3,3,2,14,4,
+        28,16,24,21,28,16,16,13,6,6,4,4,5,3,6,4,3,1,13,5,5,3,5,1,1,1,22];
+      Object.assign(CHAPTERS, { 68: 14, 69: 16, 70: 19, 71: 51, 72: 6, 74: 16, 75: 15 });
+
+      // Catholic Esther and Daniel are longer
+      function chapterCount(bookObj) {
+        const longer = state.activeChannel === 'es_cath' ? { 17: 16, 27: 14 } : {};
+        return longer[bookObj.id] || CHAPTERS[bookObj.id];
+      }
+
+      function fetchKey(p) {
+        return [p.bookIdx, p.chapter, p.startVerse, p.verseCount].join('|');
+      }
+
+      async function fetchChapter(p, bookObj, ch) {
+        const url = `https://bible-api.com/${encodeURIComponent(`${bookObj.name} ${ch}:1-200`)}?translation=${encodeURIComponent(p.translation)}`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const list = data.verses;
+        if (!Array.isArray(list) || !list.length) {
+          throw new Error(bookObj.deut ? 'This translation may not include this book' : 'No verses found');
+        }
+        return list
+          .filter((v) => v.chapter === ch)
+          .map((v) => ({
+            verse: Number(v.verse),
+            text: String(v.text || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim(),
+          }));
+      }
+
+      // Nothing is saved unless the fetch succeeds
+      async function loadPassage(target, extra = {}) {
+        const p = prof();
+        const books = getBooks();
+        const bookObj = books[target.bookIdx];
+        const verses = await fetchChapter(p, bookObj, target.chapter);
+        const picked = verses.filter((v) => v.verse >= target.startVerse && v.verse < target.startVerse + p.verseCount);
+        if (!picked.length) throw new Error('Verse range is past the end of the chapter');
+
+        const first = picked[0].verse;
+        const last = picked[picked.length - 1].verse;
+        const chapterEnd = verses[verses.length - 1].verse;
+        const word = 'Next';
+        let next = '';
+        if (last < chapterEnd) {
+          const to = Math.min(chapterEnd, last + p.verseCount);
+          next = `${bookObj.name} ${target.chapter}:${last + 1}${to > last + 1 ? '–' + to : ''}`;
+        } else if (target.chapter < chapterCount(bookObj)) {
+          next = `${bookObj.name} ${target.chapter + 1}`;
+        } else if (books[target.bookIdx + 1]) {
+          next = `${books[target.bookIdx + 1].name} 1`;
+        }
+
+        Object.assign(p, target, extra, {
+          versesText: picked.map((v) => `${v.verse} ${v.text}`).join('\n'),
+          ctaLine: next ? `${word}: ${next} →` : '',
+        });
+        p.loadedKey = fetchKey(p);
+        saveProfiles();
+        populateChannelDropdowns();
+        state.currentTime = 0;
+        state.isPlaying = true;
+        syncPlayButton();
+        buildSlidesFromProfile();
+        showToast(`Loaded ${bookObj.name} ${target.chapter}:${first}–${last}. Check the text before exporting.`, false, 'bg-emerald-400');
+      }
+
+      async function runFetch(job) {
+        if (state.isBusy || state.isExporting) return;
+        state.isBusy = true;
+        lockControls(true);
+        showToast('Fetching...', true, 'bg-sky-400');
+        try {
+          await job();
+        } catch (err) {
+          console.error('API Fetch error:', err);
+          showToast(`Fetch failed (${err.message}). Nothing was changed.`, false, 'bg-rose-500');
+        } finally {
+          state.isBusy = false;
+          lockControls(false);
+        }
+      }
+
+      function fetchVersesFromApi() {
+        return runFetch(() => {
+          const p = prof();
+          return loadPassage({ bookIdx: p.bookIdx, chapter: p.chapter, startVerse: p.startVerse });
+        });
+      }
+
+      function queueNextPassage() {
+        return runFetch(async () => {
+          const p = prof();
+          const books = getBooks();
+          const bookObj = books[p.bookIdx];
+          const verses = await fetchChapter(p, bookObj, p.chapter);
+          const { last } = verseRange(p);
+          let target = { bookIdx: p.bookIdx, chapter: p.chapter, startVerse: last + 1 };
+          if (last >= verses[verses.length - 1].verse) {
+            if (p.chapter < chapterCount(bookObj)) target = { bookIdx: p.bookIdx, chapter: p.chapter + 1, startVerse: 1 };
+            else if (books[p.bookIdx + 1]) target = { bookIdx: p.bookIdx + 1, chapter: 1, startVerse: 1 };
+            else throw new Error('You are at the last verse of the last book');
+          }
+          // The old hook title belongs to the previous passage
+          await loadPassage(target, { ep: p.ep + 1, hookTitle: '' });
+        });
+      }
+
+      /* =========================================================================
+       * 11. UI WIRING, STEP PILLS & 30FPS VIDEO EXPORT
+       * ========================================================================= */
+      const els = {
+        bookSelect: document.getElementById('bookSelect'),
+        epInput: document.getElementById('epInput'),
+        chapInput: document.getElementById('chapInput'),
+        startVInput: document.getElementById('startVInput'),
+        countSelect: document.getElementById('countSelect'),
+        transSelect: document.getElementById('transSelect'),
+        canonBadge: document.getElementById('canonBadge'),
+        fetchApiBtn: document.getElementById('fetchApiBtn'),
+        nextQueueBtn: document.getElementById('nextQueueBtn'),
+        hookInput: document.getElementById('hookInput'),
+        ctaInput: document.getElementById('ctaInput'),
+        versesTextarea: document.getElementById('versesTextarea'),
+        importTxtInput: document.getElementById('importTxtInput'),
+        scrubber: document.getElementById('timelineScrubber'),
+        curTime: document.getElementById('currentTimeLabel'),
+        totTime: document.getElementById('totalTimeLabel'),
+        playPauseBtn: document.getElementById('playPauseBtn'),
+        playIcon: document.getElementById('playIcon'),
+        pauseIcon: document.getElementById('pauseIcon'),
+        playPauseLabel: document.getElementById('playPauseLabel'),
+        restartBtn: document.getElementById('restartBtn'),
+        stepPills: document.getElementById('stepPills'),
+        activeSlideDesc: document.getElementById('activeSlideDesc'),
+        accentSwatches: document.getElementById('accentSwatches'),
+        accentNameLabel: document.getElementById('accentNameLabel'),
+        headerFontSelect: document.getElementById('headerFontSelect'),
+        bodyFontSelect: document.getElementById('bodyFontSelect'),
+        fontSizeSlider: document.getElementById('fontSizeSlider'),
+        fontSizeVal: document.getElementById('fontSizeVal'),
+        fullAccentBtn: document.getElementById('fullAccentBtn'),
+        penToggleBtn: document.getElementById('penToggleBtn'),
+        penToggleState: document.getElementById('penToggleState'),
+        safeZoneToggleBtn: document.getElementById('safeZoneToggleBtn'),
+        safeZoneToggleState: document.getElementById('safeZoneToggleState'),
+        soundToggleBtn: document.getElementById('soundToggleBtn'),
+        soundToggleState: document.getElementById('soundToggleState'),
+        exportBtnTop: document.getElementById('exportBtnTop'),
+        exportBtnSide: document.getElementById('exportBtnSide'),
+        exportBtnLabel: document.getElementById('exportBtnLabel'),
+        exportFormatBadge: document.getElementById('exportFormatBadge'),
+        exportProgressWrap: document.getElementById('exportProgressWrap'),
+        exportProgressBar: document.getElementById('exportProgressBar'),
+        toastBanner: document.getElementById('toastBanner'),
+        toastText: document.getElementById('toastText'),
+        toastDot: document.getElementById('toastDot'),
+        cancelExportBtn: document.getElementById('cancelExportBtn'),
+        loadingOverlay: document.getElementById('loadingOverlay'),
+      };
+
+      let toastTimer = null;
+      function showToast(msg, persistent = false, dotColor = 'bg-amber-400') {
+        clearTimeout(toastTimer);
+        els.toastText.textContent = msg;
+        els.toastDot.className = `w-2.5 h-2.5 rounded-full ${dotColor} animate-pulse`;
+        els.toastBanner.classList.remove('hidden');
+        if (!persistent) toastTimer = setTimeout(() => els.toastBanner.classList.add('hidden'), 3600);
+      }
+
+      function detectBestExportMime(withAudio = false) {
+        if (typeof MediaRecorder === 'undefined') return { mime: '', ext: 'webm' };
+        const candidates = withAudio ? [
+          'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+          'video/webm;codecs=vp9,opus',
+          'video/webm;codecs=vp8,opus',
+          'video/webm',
+        ] : [
+          'video/mp4;codecs=avc1.42E01E',
+          'video/mp4;codecs=avc1',
+          'video/mp4',
+          'video/webm;codecs=vp9',
+          'video/webm;codecs=vp8',
+          'video/webm',
+        ];
+        const mime = candidates.find((m) => MediaRecorder.isTypeSupported(m)) || '';
+        return { mime, ext: mime.includes('mp4') ? 'mp4' : 'webm' };
+      }
+
+      els.exportFormatBadge.textContent = detectBestExportMime().ext.toUpperCase();
+
+      function populateChannelDropdowns() {
+        const p = prof();
+        const books = getBooks();
+        els.bookSelect.innerHTML = books
+          .map((b, i) => `<option value="${i}">${i + 1}. ${b.name}${b.deut ? ' (Deut.)' : ''}</option>`)
+          .join('');
+        els.bookSelect.value = String(Math.min(p.bookIdx, books.length - 1));
+
+        const transOptions = state.activeChannel === 'en_prot'
+          ? [
+              { v: 'web', l: 'WEB (Public Domain)' },
+              { v: 'kjv', l: 'KJV (Classic)' },
+              { v: 'bbe', l: 'BBE (Simple English)' },
+            ]
+          : [
+              { v: 'dra', l: 'Douay-Rheims (Catholic)' },
+            ];
+        els.transSelect.innerHTML = transOptions.map((o) => `<option value="${o.v}">${o.l}</option>`).join('');
+        if (!transOptions.some((o) => o.v === p.translation)) p.translation = transOptions[0].v;
+        els.transSelect.value = p.translation;
+
+        els.canonBadge.textContent = state.activeChannel === 'en_prot' ? 'EN • 66 Books' : 'EN • 73 Books';
+        els.epInput.value = p.ep;
+        els.chapInput.value = p.chapter;
+        els.startVInput.value = p.startVerse;
+        els.countSelect.value = String(p.verseCount);
+        els.hookInput.value = p.hookTitle;
+        els.ctaInput.value = p.ctaLine;
+        els.versesTextarea.value = p.versesText;
+        els.headerFontSelect.value = p.headerFont;
+        els.bodyFontSelect.value = p.bodyFont;
+        els.fontSizeSlider.value = p.fontSize;
+        els.fontSizeVal.textContent = `${p.fontSize}px`;
+      }
+
+      function buildAccentSwatches() {
+        els.accentSwatches.innerHTML = '';
+        ACCENTS.forEach((a) => {
+          const btn = document.createElement('button');
+          btn.dataset.accent = a.key;
+          btn.title = a.name;
+          btn.className = 'accent-swatch h-8 rounded-lg border-2 transition-transform hover:scale-105';
+          btn.style.backgroundColor = a.hex;
+          btn.addEventListener('click', () => {
+            if (state.isExporting) return;
+            prof().accent = a.key;
+            saveProfiles();
+            syncUI();
+            renderFrame(state.currentTime);
+          });
+          els.accentSwatches.appendChild(btn);
+        });
+      }
+
+      let flatJumpPoints = [];
+      let lastPillIdx = -1;
+
+      function rebuildStepPills() {
+        els.stepPills.innerHTML = '';
+        flatJumpPoints = [];
+        state.slides.forEach((sl) => {
+          sl.steps.forEach((st) => {
+            const globalT = sl.startTime + st.localTime + 0.02;
+            flatJumpPoints.push({ label: st.label, time: globalT });
+            const btn = document.createElement('button');
+            btn.className = 'step-pill px-2.5 py-1 rounded-lg text-[11px] font-medium border transition-all';
+            btn.textContent = st.label;
+            btn.addEventListener('click', () => {
+              if (state.isExporting) return;
+              state.currentTime = globalT;
+              state.isPlaying = true;
+              syncPlayButton();
+            });
+            els.stepPills.appendChild(btn);
+          });
+        });
+        lastPillIdx = -1;
+      }
+
+      function highlightActiveStepPill(globalT) {
+        let idx = 0;
+        for (let i = 0; i < flatJumpPoints.length; i++) {
+          if (globalT >= flatJumpPoints[i].time - 0.14) idx = i;
+        }
+        if (idx === lastPillIdx) return;
+        lastPillIdx = idx;
+        els.stepPills.querySelectorAll('.step-pill').forEach((pill, i) => {
+          pill.className = i === idx
+            ? 'step-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold border bg-amber-500/20 border-amber-400/60 text-amber-300 transition-all'
+            : 'step-pill px-2.5 py-1 rounded-lg text-[11px] font-medium border bg-slate-800/70 border-slate-700/70 text-slate-400 hover:text-slate-200 transition-all';
+        });
+      }
+
+      function syncPlayButton() {
+        if (state.isPlaying) {
+          els.playIcon.classList.add('hidden');
+          els.pauseIcon.classList.remove('hidden');
+          els.playPauseLabel.textContent = 'Pause';
+        } else {
+          els.playIcon.classList.remove('hidden');
+          els.pauseIcon.classList.add('hidden');
+          els.playPauseLabel.textContent = state.currentTime >= state.totalDuration - 0.05 ? 'Replay' : 'Play';
+        }
+      }
+
+      function syncUI() {
+        const p = prof();
+        document.querySelectorAll('.channel-btn').forEach((b) => {
+          const active = b.dataset.channel === state.activeChannel;
+          b.className = active
+            ? 'channel-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950 shadow-sm transition-all'
+            : 'channel-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 transition-all';
+        });
+
+        document.querySelectorAll('.theme-btn').forEach((b) => {
+          const active = b.dataset.theme === p.theme;
+          const span = b.dataset.theme === 'sandstone' ? 'col-span-2 ' : '';
+          b.className = active
+            ? `theme-btn ${span}px-2.5 py-2 text-xs font-semibold rounded-xl border bg-amber-500/20 border-amber-400 text-amber-300 transition-all`
+            : `theme-btn ${span}px-2.5 py-2 text-xs font-medium rounded-xl border bg-slate-800/70 border-slate-700/70 text-slate-300 hover:bg-slate-800 transition-all`;
+        });
+
+        const accObj = ACCENTS.find((a) => a.key === p.accent) || ACCENTS[0];
+        els.accentNameLabel.textContent = accObj.name;
+        els.accentSwatches.querySelectorAll('.accent-swatch').forEach((b) => {
+          const active = b.dataset.accent === p.accent;
+          b.style.borderColor = active ? '#ffffff' : 'rgba(255,255,255,0.18)';
+          b.style.boxShadow = active ? `0 0 12px ${accObj.hex}` : 'none';
+        });
+
+        document.querySelectorAll('.speed-btn').forEach((b) => {
+          const active = parseFloat(b.dataset.speed) === state.speed;
+          b.className = active
+            ? 'speed-btn py-1 text-[11px] font-semibold rounded-lg bg-amber-500 text-slate-950 shadow-sm transition-all'
+            : 'speed-btn py-1 text-[11px] font-medium rounded-lg text-slate-400 hover:text-slate-200 transition-all';
+        });
+
+        document.querySelectorAll('.res-btn').forEach((b) => {
+          const active = b.dataset.res === state.exportRes;
+          b.className = active
+            ? 'res-btn py-1.5 text-xs font-semibold rounded-lg bg-amber-500 text-slate-950 shadow-sm transition-all'
+            : 'res-btn py-1.5 text-xs font-medium rounded-lg text-slate-400 hover:text-slate-200 transition-all';
+        });
+
+        els.fullAccentBtn.textContent = p.fullAccent ? 'All-Ink: ON' : 'All-Ink: OFF';
+        els.fullAccentBtn.className = p.fullAccent
+          ? 'shrink-0 px-2.5 py-2 rounded-xl border text-[11px] font-semibold bg-amber-500/20 border-amber-400 text-amber-300 transition-all'
+          : 'shrink-0 px-2.5 py-2 rounded-xl border text-[11px] font-medium bg-slate-800/70 border-slate-700 text-slate-400 hover:text-slate-200 transition-all';
+
+        const toggleStyle = (on, activeBg) => on
+          ? `w-full flex items-center justify-between px-3.5 py-2 rounded-xl border text-xs font-medium ${activeBg} transition-all`
+          : 'w-full flex items-center justify-between px-3.5 py-2 rounded-xl border text-xs font-medium bg-slate-800/60 border-slate-700/70 text-slate-400 hover:text-slate-200 transition-all';
+
+        els.penToggleBtn.className = toggleStyle(state.showPen, 'bg-amber-500/15 border-amber-400/50 text-amber-200');
+        els.penToggleState.textContent = state.showPen ? 'ON' : 'OFF';
+        els.penToggleState.className = state.showPen
+          ? 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-500 text-slate-950'
+          : 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-700 text-slate-300';
+
+        els.safeZoneToggleBtn.className = toggleStyle(state.showSafeZone, 'bg-rose-500/15 border-rose-400/50 text-rose-200');
+        els.safeZoneToggleState.textContent = state.showSafeZone ? 'ON' : 'OFF';
+        els.safeZoneToggleState.className = state.showSafeZone
+          ? 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-rose-500 text-white'
+          : 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-700 text-slate-300';
+
+        els.soundToggleBtn.className = toggleStyle(state.soundEnabled, 'bg-teal-500/15 border-teal-400/50 text-teal-200');
+        els.soundToggleState.textContent = state.soundEnabled ? 'ON' : 'OFF';
+        els.soundToggleState.className = state.soundEnabled
+          ? 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-teal-400 text-slate-950'
+          : 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-700 text-slate-300';
+      }
+
+      // Bindings
+      document.querySelectorAll('.channel-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (state.isExporting) return;
+          state.activeChannel = btn.dataset.channel;
+          state.textureCanvas = null;
+          state.currentTime = 0;
+          state.isPlaying = true;
+          populateChannelDropdowns();
+          syncUI();
+          syncPlayButton();
+          buildSlidesFromProfile();
+        });
+      });
+
+      function onMetaChange(rebuild = true) {
+        const p = prof();
+        p.bookIdx = parseInt(els.bookSelect.value, 10) || 0;
+        p.ep = Math.max(1, parseInt(els.epInput.value, 10) || 1);
+        p.chapter = Math.max(1, parseInt(els.chapInput.value, 10) || 1);
+        p.startVerse = Math.max(1, parseInt(els.startVInput.value, 10) || 1);
+        p.verseCount = Math.max(1, parseInt(els.countSelect.value, 10) || 5);
+        p.translation = els.transSelect.value;
+        p.hookTitle = els.hookInput.value;
+        p.ctaLine = els.ctaInput.value;
+        p.versesText = els.versesTextarea.value;
+        saveProfiles();
+        if (rebuild) buildSlidesFromProfile();
+      }
+
+      [els.bookSelect, els.epInput, els.chapInput, els.startVInput, els.countSelect, els.transSelect].forEach((el) => {
+        el.addEventListener('change', () => onMetaChange(true));
+      });
+      [els.hookInput, els.ctaInput, els.versesTextarea].forEach((el) => {
+        el.addEventListener('input', () => onMetaChange(true));
+      });
+
+      els.importTxtInput.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          els.versesTextarea.value = String(reader.result || '').trim();
+          onMetaChange(true);
+          state.currentTime = 0;
+          state.isPlaying = true;
+          syncPlayButton();
+          showToast(`Imported ${file.name}`, false, 'bg-emerald-400');
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      els.fetchApiBtn.addEventListener('click', fetchVersesFromApi);
+
+      els.nextQueueBtn.addEventListener('click', queueNextPassage);
+
+      document.querySelectorAll('.theme-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (state.isExporting) return;
+          prof().theme = btn.dataset.theme;
+          state.textureCanvas = null;
+          saveProfiles();
+          syncUI();
+          renderFrame(state.currentTime);
+        });
+      });
+
+      els.headerFontSelect.addEventListener('change', () => {
+        prof().headerFont = els.headerFontSelect.value;
+        saveProfiles();
+        buildSlidesFromProfile();
+      });
+      els.bodyFontSelect.addEventListener('change', () => {
+        prof().bodyFont = els.bodyFontSelect.value;
+        saveProfiles();
+        buildSlidesFromProfile();
+      });
+      els.fontSizeSlider.addEventListener('input', () => {
+        const sz = parseInt(els.fontSizeSlider.value, 10);
+        prof().fontSize = sz;
+        els.fontSizeVal.textContent = `${sz}px`;
+        saveProfiles();
+        buildSlidesFromProfile();
+      });
+      els.fullAccentBtn.addEventListener('click', () => {
+        prof().fullAccent = !prof().fullAccent;
+        saveProfiles();
+        syncUI();
+        renderFrame(state.currentTime);
+      });
+
+      document.querySelectorAll('.speed-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (state.isExporting) return;
+          state.speed = parseFloat(btn.dataset.speed);
+          syncUI();
+        });
+      });
+
+      document.querySelectorAll('.res-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (state.isExporting) return;
+          state.exportRes = btn.dataset.res;
+          syncUI();
+        });
+      });
+
+      els.playPauseBtn.addEventListener('click', () => {
+        if (state.isExporting) return;
+        if (state.soundEnabled) penAudio.init();
+        if (!state.isPlaying && state.currentTime >= state.totalDuration - 0.05) state.currentTime = 0;
+        state.isPlaying = !state.isPlaying;
+        syncPlayButton();
+      });
+
+      els.restartBtn.addEventListener('click', () => {
+        if (state.isExporting) return;
+        state.currentTime = 0;
+        state.isPlaying = true;
+        syncPlayButton();
+      });
+
+      els.scrubber.addEventListener('input', (e) => {
+        if (state.isExporting) return;
+        state.currentTime = parseFloat(e.target.value);
+        els.curTime.textContent = formatTime(state.currentTime);
+        renderFrame(state.currentTime);
+      });
+
+      els.penToggleBtn.addEventListener('click', () => {
+        state.showPen = !state.showPen;
+        syncUI();
+        renderFrame(state.currentTime);
+      });
+      els.safeZoneToggleBtn.addEventListener('click', () => {
+        state.showSafeZone = !state.showSafeZone;
+        syncUI();
+        renderFrame(state.currentTime);
+      });
+      els.soundToggleBtn.addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        if (state.soundEnabled) {
+          penAudio.init();
+          showToast('Fountain Pen Scratch SFX enabled', false, 'bg-teal-400');
+        } else {
+          penAudio.update(false, 0);
+        }
+        syncUI();
+      });
+
+      // 30fps MediaRecorder Video Export
+      let activeRecorder = null;
+      let exportCancelled = false;
+
+      function lockControls(disabled) {
+        document.querySelectorAll('header button, aside button, aside input, aside select, aside textarea').forEach((b) => {
+          b.disabled = disabled;
+          b.classList.toggle('opacity-50', disabled);
+          b.classList.toggle('cursor-not-allowed', disabled);
+        });
+      }
+
+      function startVideoExport() {
+        if (state.isExporting) return;
+        if (typeof MediaRecorder === 'undefined' || !canvas.captureStream) {
+          showToast('Browser does not support Canvas video recording.', false, 'bg-rose-500');
+          return;
+        }
+        if (state.isBusy) return;
+        const p0 = prof();
+        if (p0.loadedKey && p0.loadedKey !== fetchKey(p0) &&
+            !window.confirm('Book, chapter or verse settings changed after the text was fetched. Export anyway?')) return;
+        if (state.soundEnabled) {
+          penAudio.init();
+          penAudio.ctx?.resume().catch(() => {});
+        }
+        const withAudio = state.soundEnabled && penAudio.ready;
+        const { mime, ext } = detectBestExportMime(withAudio);
+        els.exportFormatBadge.textContent = ext.toUpperCase();
+
+        try {
+          let targetCanvas = canvas;
+          let bitrate = 7500000;
+          if (state.exportRes === '720p') {
+            if (!exportCanvas720) {
+              exportCanvas720 = document.createElement('canvas');
+              exportCanvas720.width = 720;
+              exportCanvas720.height = 1280;
+              exportCtx720 = exportCanvas720.getContext('2d');
+            }
+            targetCanvas = exportCanvas720;
+            bitrate = 4500000;
+          }
+
+          const stream = targetCanvas.captureStream(30);
+          if (withAudio) penAudio.recordDest.stream.getAudioTracks().forEach((t) => stream.addTrack(t.clone()));
+          const chunks = [];
+          activeRecorder = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: bitrate } : undefined);
+          activeRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+
+          activeRecorder.onstop = () => {
+            state.isExporting = false;
+            els.cancelExportBtn.classList.add('hidden');
+            els.exportProgressWrap.classList.add('hidden');
+            els.exportProgressBar.style.width = '0%';
+            lockControls(false);
+            els.exportBtnLabel.textContent = 'Export Video (30fps)';
+            renderFrame(state.currentTime);
+
+            if (exportCancelled) {
+              showToast('Video export cancelled.', false, 'bg-amber-400');
+              return;
+            }
+            const p = prof();
+            const bookSlug = (getBooks()[p.bookIdx]?.name || 'scripture').toLowerCase().replace(/\s+/g, '_');
+            const { first, last } = verseRange(p);
+            const blob = new Blob(chunks, { type: mime || 'video/webm' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `ep${String(p.ep).padStart(3, '0')}_${bookSlug}_${p.chapter}_${first}-${last}_${state.exportRes}.${ext}`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 4000);
+            showToast(`Exported .${ext.toUpperCase()} (${state.exportRes})!`, false, 'bg-emerald-400');
+          };
+
+          exportCancelled = false;
+          state.isExporting = true;
+          state.currentTime = 0;
+          state.isPlaying = true;
+          syncPlayButton();
+          lockControls(true);
+          els.exportBtnLabel.textContent = `Recording ${state.exportRes} (0%)...`;
+          els.exportProgressWrap.classList.remove('hidden');
+          els.exportProgressBar.style.width = '0%';
+          els.cancelExportBtn.classList.remove('hidden');
+          showToast(`Recording 30fps ${state.exportRes} .${ext.toUpperCase()} (Safe-Zone hidden)...`, true, 'bg-rose-500');
+
+          renderFrame(0);
+          activeRecorder.start(200);
+        } catch (err) {
+          console.error('Export failed:', err);
+          state.isExporting = false;
+          lockControls(false);
+          els.exportProgressWrap.classList.add('hidden');
+          showToast('Could not start video recording.', false, 'bg-rose-500');
+        }
+      }
+
+      els.exportBtnTop.addEventListener('click', startVideoExport);
+      els.exportBtnSide.addEventListener('click', startVideoExport);
+      els.cancelExportBtn.addEventListener('click', () => {
+        if (activeRecorder && activeRecorder.state !== 'inactive') {
+          exportCancelled = true;
+          activeRecorder.stop();
+        }
+      });
+
+      /* =========================================================================
+       * 12. ANIMATION LOOP & BOOTSTRAP
+       * ========================================================================= */
+      function tick(ts) {
+        if (!state.lastFrameTs) state.lastFrameTs = ts;
+        const dt = Math.min(0.05, (ts - state.lastFrameTs) / 1000);
+        state.lastFrameTs = ts;
+
+        if (state.isPlaying) {
+          state.currentTime += dt * (state.isExporting ? 1 : state.speed);
+          if (state.currentTime >= state.totalDuration) {
+            state.currentTime = state.totalDuration;
+            state.isPlaying = false;
+            syncPlayButton();
+            if (state.isExporting && activeRecorder && activeRecorder.state === 'recording') {
+              activeRecorder.stop();
+            }
+          }
+        }
+
+        renderFrame(state.currentTime);
+        els.scrubber.value = state.currentTime.toFixed(2);
+        els.curTime.textContent = formatTime(state.currentTime);
+
+        if (state.isExporting && state.totalDuration > 0) {
+          const pct = Math.min(100, Math.round((state.currentTime / state.totalDuration) * 100));
+          els.toastText.textContent = `Recording 30fps ${state.exportRes} (Safe-Zone hidden) — ${pct}%...`;
+          els.exportBtnLabel.textContent = `Recording (${pct}%)...`;
+          els.exportProgressBar.style.width = `${pct}%`;
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (!state.isExporting || !activeRecorder) return;
+        if (document.hidden && activeRecorder.state === 'recording') {
+          activeRecorder.pause();
+        } else if (!document.hidden && activeRecorder.state === 'paused') {
+          state.lastFrameTs = 0;
+          activeRecorder.resume();
+        }
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' && !['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(e.target.tagName)) {
+          e.preventDefault();
+          els.playPauseBtn.click();
+        }
+      });
+
+      async function boot() {
+        buildAccentSwatches();
+        populateChannelDropdowns();
+        syncUI();
+        try {
+          await document.fonts.ready;
+          await Promise.allSettled([
+            document.fonts.load('700 36px "Cinzel"'),
+            document.fonts.load('600 40px "Lora"'),
+            document.fonts.load('400 44px "Marck Script"'),
+            document.fonts.load('700 40px "JetBrains Mono"'),
+          ]);
+        } catch (err) {
+          console.warn('Font load fallback:', err);
+        }
+
+        buildSlidesFromProfile();
+        els.loadingOverlay.classList.add('opacity-0', 'pointer-events-none');
+        setTimeout(() => els.loadingOverlay.classList.add('hidden'), 300);
+        requestAnimationFrame(tick);
+      }
+
+      window.addEventListener('load', boot);
+    })();
+  </script>
+</body>
+</html>
