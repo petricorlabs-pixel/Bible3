@@ -1533,7 +1533,7 @@
       }
 
       async function fetchChapter(p, bookObj, ch) {
-        const url = `https://bible-api.com/${encodeURIComponent(`${bookObj.name} ${ch}:1-200`)}?translation=${encodeURIComponent(p.translation)}`;
+        const url = `https://bible-api.com/${encodeURIComponent(`${bookObj.name} ${ch}`)}?translation=${encodeURIComponent(p.translation)}&single_chapter_book_matching=indifferent`;
         const res = await fetch(url);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
